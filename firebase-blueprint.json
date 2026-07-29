@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "AnalyticsEvent": {
+      "title": "Analytics Event",
+      "description": "Tracks button clicks, section interactions, and page views for behavioral analysis",
+      "type": "object",
+      "properties": {
+        "eventType": {
+          "type": "string",
+          "description": "Type of event, e.g. button_click, section_view, link_click, video_play"
+        },
+        "elementId": {
+          "type": "string",
+          "description": "Identifier or label of the button/section"
+        },
+        "elementText": {
+          "type": "string",
+          "description": "Text displayed on the button or section title"
+        },
+        "category": {
+          "type": "string",
+          "description": "Category e.g. navigation, portfolio, contact, hero, testimonials"
+        },
+        "metadata": {
+          "type": "string",
+          "description": "JSON string or additional payload string"
+        },
+        "sessionId": {
+          "type": "string",
+          "description": "Unique session identifier for the visitor"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Server timestamp or ISO timestamp string"
+        }
+      },
+      "required": ["eventType", "elementId", "sessionId"]
+    }
+  },
+  "firestore": {
+    "/analytics_events/{eventId}": {
+      "schema": "AnalyticsEvent",
+      "description": "Collection of visitor interactions and behavioral tracking events"
+    }
+  }
+}

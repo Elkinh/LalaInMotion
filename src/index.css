@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  }
+  .font-sans {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+/* Dynamic Animated Mesh Gradient */
+@keyframes dynamicGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.bg-dynamic-gradient {
+  background: linear-gradient(-45deg, #0A2E31, #C86D51, #0F383B, #E5A823, #155256);
+  background-size: 400% 400%;
+  animation: dynamicGradient 16s ease infinite;
+}
+
+.bg-dynamic-gradient-soft {
+  background: linear-gradient(135deg, #0F383B 0%, #174C50 40%, #0A2E31 100%);
+}
+
+/* Custom smooth transitions */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #082022;
+}
+::-webkit-scrollbar-thumb {
+  background: #C86D51;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E5A823;
+}
+

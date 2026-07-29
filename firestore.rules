@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidAnalyticsEvent(data) {
+      return data.keys().hasAll(['eventType', 'elementId', 'sessionId', 'createdAt'])
+        && data.keys().size() <= 8
+        && data.eventType is string && data.eventType.size() > 0 && data.eventType.size() <= 64
+        && data.elementId is string && data.elementId.size() > 0 && data.elementId.size() <= 128
+        && data.sessionId is string && data.sessionId.size() > 0 && data.sessionId.size() <= 128
+        && data.createdAt is timestamp
+        && (!('elementText' in data) || (data.elementText is string && data.elementText.size() <= 256))
+        && (!('category' in data) || (data.category is string && data.category.size() <= 64))
+        && (!('metadata' in data) || (data.metadata is string && data.metadata.size() <= 2048));
+    }
+
+    match /analytics_events/{eventId} {
+      allow create: if isValidId(eventId) && isValidAnalyticsEvent(incoming());
+      allow read: if false;
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
