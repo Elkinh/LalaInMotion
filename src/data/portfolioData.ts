@@ -29,11 +29,11 @@ export const ASSETS = {
 export const B2B_SERVICES: ServiceCardB2B[] = [
   {
     id: 'sst-sketches',
-    title: 'Aprendizaje Didáctico en SST (Sketches)',
+    title: 'Aprendizaje Didáctico en SST (Sketches y Rumboterapia)',
     category: 'Seguridad y Salud en el Trabajo',
     tagline: 'Teatro aplicado que transforma normas en hábitos vivos y memorables',
     description:
-      'Intervenciones escénicas itinerantes y sketches pedagógicos diseñados para concientizar sobre el autocuidado, riesgo psicosocial, pausas activas dramatizadas y ergonomía física en puestos de trabajo.',
+      'Experiencias de bienestar en puestos de trabajo a través de intervenciones escénicas itinerantes, sketches pedagógicos y rumboterapia. Un servicio diseñado para promover la ergonomía física, concientizar sobre el autocuidado, reducir el riesgo psicosocial y convertir las pausas activas en espacios de energía y salud.',
     features: [
       'Representaciones teatrales de situaciones reales de riesgo laboral',
       'Pausas activas lúdicas e interactivas de 15 a 20 minutos',
@@ -42,7 +42,7 @@ export const B2B_SERVICES: ServiceCardB2B[] = [
     ],
     impactMetric: '-45% Incidencia de fatiga muscular postural',
     iconName: 'Theater',
-    bgGradient: 'from-[#F5EBE1] to-[#EFE3D3]',
+    bgGradient: 'from-[#F2F7F6] to-[#E5EFEF]',
     recommendedFor: 'Comités Paritarios (COPASST), Directores de Gestión Humana y SST',
     ctaText: 'Solicitar Ficha Técnica SST',
     technicalDetails: {
@@ -66,12 +66,12 @@ export const B2B_SERVICES: ServiceCardB2B[] = [
     features: [
       'Yoga postural para la columna y síndrome del túnel carpiano',
       'Técnicas de respiración rápida antes de presentaciones o reuniones de alto estrés',
-      'Modalidades en silla de oficina (Desk Yoga) sin necesidad de cambio de vestuario',
+      'Modalidades en silla de oficina (Desk Yoga) sin necesidad de cambio de espacio',
       'Sesiones semanales o eventos de semana de la salud',
     ],
     impactMetric: '+88% Sensación de calma y vitalidad reportada',
     iconName: 'HeartPulse',
-    bgGradient: 'from-[#F5EBE1] to-[#E8DDD0]',
+    bgGradient: 'from-[#F2F7F6] to-[#E2EFEA]',
     recommendedFor: 'Equipos corporativos, tech hubs, ejecutivos y semanas de bienestar',
     ctaText: 'Diseñar Plan de Yoga Empresarial',
     technicalDetails: {
@@ -87,20 +87,20 @@ export const B2B_SERVICES: ServiceCardB2B[] = [
   },
   {
     id: 'creacion-direccion',
-    title: 'Creación y Dirección Escénica',
+    title: 'Gestión , Creación y Dirección Escénica',
     category: 'Eventos & Team Building Artístico',
     tagline: 'Montajes a medida, lanzamientos de marca e integración mediante el cuerpo',
     description:
       'Concepto, coreografía y dirección artística para convención de ventas, celebraciones corporativas, flashmobs estratégicos y experiencias inmersivas que consolidan la identidad de marca.',
     features: [
       'Dirección artística completa para eventos anuales y premiaciones',
-      'Experiencias de Team Building a través de la danza y la percusión corporal',
+      'Experiencias de Team Building a través de la danza y la actuación',
       'Lanzamientos creativos de producto con narrativa escénica viva',
       'Entrenamiento expresivo para voceros corporativos en escenarios',
     ],
     impactMetric: 'Experiencias de alto impacto y cohesión',
     iconName: 'Sparkles',
-    bgGradient: 'from-[#EFE3D3] to-[#E5D7C5]',
+    bgGradient: 'from-[#EBF3F2] to-[#DDECE8]',
     recommendedFor: 'Áreas de Comunicaciones, Eventos Institucionales y Marketing',
     ctaText: 'Cotizar Proyecto Escénico',
     technicalDetails: {
@@ -260,9 +260,10 @@ export const ACADEMIC_CREDENTIALS: AcademicCredential[] = [
     institution: 'Pontificia Universidad Javeriana',
     type: 'Pregrado Universitario de Alto Rigor',
     description:
-      'Formación integral en actuación, dramaturgia, dirección de movimiento y pedagogía escénica. Énfasis en el cuerpo como principal herramienta de transmisión artística y social.',
-    skills: ['Dirección Escénica', 'Dramaturgia Aplicada', 'Pedagogía Corporal', 'Creación de Obras'],
-    year: 'Graduada con Honores',
+      'Formación integral en actuación, danza, creación escénica y pedagogía artística.',
+    skills: ['Dirección Escénica', 'Gestión Cultural', 'Pedagogía', 'Creación y Colaboraciones','Experiencias Artisticas'],
+    year: 'Formación Profesional',
+    certificateUrl: 'https://drive.google.com/file/d/1bTi_DlCOu7Ny___Ki5wyFt0s8owdBz4Z/view?usp=sharing',
   },
   {
     title: 'Certificación Internacional Yoga 200h (RYT 200)',
@@ -272,15 +273,17 @@ export const ACADEMIC_CREDENTIALS: AcademicCredential[] = [
       'Especialización en Hatha Vinyasa Yoga, biomecánica funcional de la columna, filosofía oriental y conducción de prácticas somáticas seguras e incluyentes.',
     skills: ['Vinyasa Flow', 'Pranayama & Meditación', 'Alineación Biomecánica', 'Anatomía Funcional'],
     year: 'Certificada RYT-200',
+    certificateUrl: 'https://drive.google.com/file/d/1VsSIQM6_LctXxbmQY8r5WWsi2Hwl9AKl/view?usp=sharing',
   },
   {
-    title: 'Experta en Teatro Aplicado para SST',
-    institution: 'Instituto de Formación Somática & Laboral',
+    title: 'Experta En Gestión y Creación De Proyectos Artísticos Empresariales',
+    institution: 'Bienestar y arte',
     type: 'Especialización Pedagógica Empresarial',
     description:
-      'Desarrollo de metodologías lúdico-teatrales para la prevención de riesgos laborales, sensibilización en COPASST, prevención de lesiones osteomusculares y clima organizacional.',
-    skills: ['Teatro Forum', 'Riesgo Psicosocial', 'Ergonomía Lúdica', 'Facilitación de Grupos'],
-    year: '10+ Años de Experiencia',
+      'Diseño y gestión de proyectos artísticos que integran bienestar, cultura y desarrollo humano para organizaciones y comunidades.',
+    skills: ['Arte Lúdico', 'Activaciones De Marca', 'Arte Con SST', 'Bienestar Artístico'],
+    year: 'Experiencias De Calidad',
+    certificateUrl: 'https://drive.google.com/file/d/1uFSdtdS2uPLfsiNDJRhwX9N1xf1aZWOl/view?usp=sharing',
   },
 ];
 

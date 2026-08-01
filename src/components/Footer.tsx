@@ -2,6 +2,7 @@ import React from 'react';
 import { MessageCircle, Instagram, Linkedin, Youtube, Mail, MapPin, ArrowUpRight } from 'lucide-react';
 import { WHATSAPP_PHONE } from '../data/portfolioData';
 import { trackEvent } from '../lib/analytics';
+import lalaLogo from '../assets/images/lala_logo_emblem_clean_1785621919567.jpg';
 
 interface FooterProps {
   onOpenBooking: (serviceTitle: string, category: 'empresas' | 'personas' | 'general') => void;
@@ -23,18 +24,23 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
   };
 
   return (
-    <footer className="bg-[#082022] text-white pt-16 pb-12 border-t border-white/10">
+    <footer className="bg-[#08151A] text-white pt-16 pb-12 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
           
           {/* Brand Info */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2 font-display text-2xl font-bold">
-              <span className="w-8 h-8 rounded-full bg-[#E5A823] text-[#0F383B] flex items-center justify-center font-black text-base">
-                L
-              </span>
+            <div className="flex items-center gap-3 font-display text-2xl font-bold">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white shadow-md flex items-center justify-center shrink-0 border-2 border-white/30 overflow-hidden">
+                <img
+                  src={lalaLogo}
+                  alt="Lala In Motion Logo"
+                  className="w-full h-full object-cover rounded-full scale-110"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
               <span>
-                Lala<span className="text-[#E5A823] font-light italic">InMotion</span>
+                Lala<span className="text-[#8ACBE3] font-light italic">InMotion</span>
               </span>
             </div>
 
@@ -48,7 +54,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => trackSocial('instagram', 'https://www.instagram.com/laura.valehg')}
-                className="w-9 h-9 rounded-full bg-[#0F383B] text-stone-200 hover:text-[#E5A823] hover:bg-[#155256] flex items-center justify-center transition-colors border border-white/10"
+                className="w-9 h-9 rounded-full bg-[#0F2A33] text-stone-200 hover:text-[#8ACBE3] hover:bg-[#183B44] flex items-center justify-center transition-colors border border-white/10"
                 aria-label="Instagram"
               >
                 <Instagram className="w-4 h-4" />
@@ -58,7 +64,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => trackSocial('linkedin', 'https://www.linkedin.com/in/laura-valentina-hernandez-garcia')}
-                className="w-9 h-9 rounded-full bg-[#0F383B] text-stone-200 hover:text-[#E5A823] hover:bg-[#155256] flex items-center justify-center transition-colors border border-white/10"
+                className="w-9 h-9 rounded-full bg-[#0F2A33] text-stone-200 hover:text-[#8ACBE3] hover:bg-[#183B44] flex items-center justify-center transition-colors border border-white/10"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="w-4 h-4" />
@@ -68,7 +74,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => trackSocial('youtube', 'https://www.youtube.com/@lauravalentinahernandezgar2774')}
-                className="w-9 h-9 rounded-full bg-[#0F383B] text-stone-200 hover:text-[#E5A823] hover:bg-[#155256] flex items-center justify-center transition-colors border border-white/10"
+                className="w-9 h-9 rounded-full bg-[#0F2A33] text-stone-200 hover:text-[#8ACBE3] hover:bg-[#183B44] flex items-center justify-center transition-colors border border-white/10"
                 aria-label="YouTube"
               >
                 <Youtube className="w-4 h-4" />
@@ -78,7 +84,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
 
           {/* B2B Services Navigation */}
           <div>
-            <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#E5A823] mb-4">
+            <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#8ACBE3] mb-4">
               Soluciones para Empresas
             </h4>
             <ul className="space-y-2.5 text-xs text-stone-300">
@@ -108,7 +114,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                     });
                     onOpenBooking('Cotización Asesoría Empresas', 'empresas');
                   }}
-                  className="text-[#E5A823] font-semibold hover:underline flex items-center gap-1 mt-1"
+                  className="text-[#76CBB0] font-semibold hover:underline flex items-center gap-1 mt-1"
                 >
                   <span>Solicitar Asesoría COPASST</span>
                   <ArrowUpRight className="w-3 h-3" />
@@ -119,7 +125,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
 
           {/* B2C Classes Navigation */}
           <div>
-            <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#E5A823] mb-4">
+            <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#8ACBE3] mb-4">
               Clases para Personas
             </h4>
             <ul className="space-y-2.5 text-xs text-stone-300">
@@ -149,7 +155,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                     });
                     onOpenBooking('Reserva de Clase Personas', 'personas');
                   }}
-                  className="text-[#E5A823] font-semibold hover:underline flex items-center gap-1 mt-1"
+                  className="text-[#76CBB0] font-semibold hover:underline flex items-center gap-1 mt-1"
                 >
                   <span>Ver Horarios Disponibles</span>
                   <ArrowUpRight className="w-3 h-3" />
@@ -160,7 +166,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
 
           {/* Direct WhatsApp & Contact */}
           <div>
-            <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#E5A823] mb-4">
+            <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#8ACBE3] mb-4">
               Contacto Directo
             </h4>
             <div className="space-y-3 text-xs text-stone-300">
@@ -176,7 +182,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                     category: 'direct_contact',
                   });
                 }}
-                className="flex items-center gap-2 text-emerald-400 font-bold hover:underline"
+                className="flex items-center gap-2 text-[#76CBB0] font-bold hover:underline"
               >
                 <MessageCircle className="w-4 h-4 fill-current" />
                 <span>WhatsApp: +57 300 755 8222</span>
@@ -191,13 +197,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                     category: 'direct_contact',
                   });
                 }}
-                className="flex items-center gap-2 hover:text-[#E5A823] transition-colors"
+                className="flex items-center gap-2 hover:text-[#8ACBE3] transition-colors"
               >
-                <Mail className="w-4 h-4 text-[#E5A823]" />
+                <Mail className="w-4 h-4 text-[#76CBB0]" />
                 <span>lauravalehg@gmail.com</span>
               </a>
               <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#E5A823]" />
+                <MapPin className="w-4 h-4 text-[#76CBB0]" />
                 <span>Bogotá, Colombia & Modalidad Virtual Global</span>
               </div>
             </div>

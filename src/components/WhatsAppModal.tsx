@@ -74,11 +74,11 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ modalState, onClos
         </div>
 
         {/* Context Header */}
-        <div className="p-4 rounded-2xl bg-[#F5EBE1] border border-[#C86D51]/20 mb-6">
-          <span className="text-[10px] uppercase font-extrabold tracking-wider text-stone-500 block mb-1">
+        <div className="p-4 rounded-2xl bg-[#EEF6F4] border border-[#2E7D68]/20 mb-6">
+          <span className="text-[10px] uppercase font-extrabold tracking-wider text-[#2E7D68] block mb-1">
             Asunto Seleccionado
           </span>
-          <span className="text-xs font-bold text-[#2A2421]">
+          <span className="text-xs font-bold text-[#17282F]">
             {modalState.serviceTitle || 'Contacto General LalaInMotion'}
           </span>
         </div>
@@ -94,7 +94,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ modalState, onClos
               placeholder="Ej. Maria Fernanda Gómez"
               value={userName}
               onChange={(e) => setUserName(e.target.value)}
-              className="w-full p-3 rounded-xl bg-stone-50 border border-stone-200 text-sm font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#C86D51]"
+              className="w-full p-3 rounded-xl bg-stone-50 border border-stone-200 text-sm font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#3B82A6]"
             />
           </div>
 
@@ -107,7 +107,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ modalState, onClos
               placeholder="Ej. Directora SST en Tech Corp / Bailarina"
               value={userRoleOrCompany}
               onChange={(e) => setUserRoleOrCompany(e.target.value)}
-              className="w-full p-3 rounded-xl bg-stone-50 border border-stone-200 text-sm font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#C86D51]"
+              className="w-full p-3 rounded-xl bg-stone-50 border border-stone-200 text-sm font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#3B82A6]"
             />
           </div>
 
@@ -119,7 +119,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ modalState, onClos
               rows={3}
               value={customMessage}
               onChange={(e) => setCustomMessage(e.target.value)}
-              className="w-full p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#C86D51]"
+              className="w-full p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#3B82A6]"
             />
           </div>
         </div>
@@ -128,7 +128,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ modalState, onClos
         <div className="space-y-3">
           <button
             onClick={handleSendToWhatsApp}
-            className="w-full py-4 rounded-xl bg-[#E5A823] hover:bg-[#D99B26] text-[#0F383B] font-extrabold text-sm uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 transition-all active:scale-95"
+            className="w-full py-4 rounded-xl bg-[#2E7D68] hover:bg-[#256655] text-white font-extrabold text-sm uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 transition-all active:scale-95"
           >
             <Send className="w-4 h-4 fill-current" />
             <span>Abrir WhatsApp con este Mensaje</span>

@@ -1,5 +1,5 @@
 export type ActiveFunnel = 'all' | 'empresas' | 'personas';
-export type ActiveView = 'selector' | 'empresas' | 'personas' | 'portafolio' | 'acerca';
+export type ActiveView = 'selector' | 'empresas' | 'personas' | 'portafolio' | 'acerca' | 'artistico';
 
 export interface ServiceCardB2B {
   id: string;
@@ -59,6 +59,7 @@ export interface AcademicCredential {
   description: string;
   skills: string[];
   year: string;
+  certificateUrl?: string;
 }
 
 export interface Testimonial {

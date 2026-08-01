@@ -9,7 +9,7 @@
   }
 }
 
-/* Dynamic Animated Mesh Gradient */
+/* Dynamic Animated Mesh Gradient - Pastel Blue & Green Minimalist */
 @keyframes dynamicGradient {
   0% {
     background-position: 0% 50%;
@@ -23,13 +23,13 @@
 }
 
 .bg-dynamic-gradient {
-  background: linear-gradient(-45deg, #0A2E31, #C86D51, #0F383B, #E5A823, #155256);
+  background: linear-gradient(-45deg, #0F2A33, #225950, #1A3E4C, #3F7D8C, #184D47, #336E7B);
   background-size: 400% 400%;
   animation: dynamicGradient 16s ease infinite;
 }
 
 .bg-dynamic-gradient-soft {
-  background: linear-gradient(135deg, #0F383B 0%, #174C50 40%, #0A2E31 100%);
+  background: linear-gradient(135deg, #0F2A33 0%, #163E48 40%, #0C2128 100%);
 }
 
 /* Custom smooth transitions */
@@ -42,13 +42,13 @@ html {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #082022;
+  background: #0A1C22;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C86D51;
+  background: #2E7D68;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #E5A823;
+  background: #3B82A6;
 }
 

@@ -40,15 +40,15 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
   });
 
   return (
-    <section id="personas" className="relative py-24 bg-[#0F383B] text-white overflow-hidden">
+    <section id="personas" className="relative py-24 bg-[#0F2A33] text-white overflow-hidden">
       {/* Decorative Gradient Highlights */}
-      <div className="absolute top-1/4 right-0 w-96 h-96 rounded-full bg-[#E5A823]/10 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 left-0 w-96 h-96 rounded-full bg-[#155256]/60 blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 right-0 w-96 h-96 rounded-full bg-[#3B82A6]/15 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 left-0 w-96 h-96 rounded-full bg-[#1A4B54]/60 blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#155256] text-[#E5A823] font-bold text-xs uppercase tracking-widest mb-4 border border-[#E5A823]/30">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#183B44] text-[#8ACBE3] font-bold text-xs uppercase tracking-widest mb-4 border border-[#8ACBE3]/30">
             <User className="w-4 h-4" />
             <span>Ruta Individual</span>
           </div>
@@ -68,7 +68,7 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
           {B2C_SERVICES.map((card) => (
             <div
               key={card.id}
-              className="group bg-[#0A2E31] rounded-3xl overflow-hidden border border-[#1A5357] shadow-xl hover:shadow-2xl hover:border-[#E5A823]/50 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
+              className="group bg-[#0A1C22] rounded-3xl overflow-hidden border border-[#1A4B54] shadow-xl hover:shadow-2xl hover:border-[#8ACBE3]/50 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 {/* Image Aspect Box with Overlay */}
@@ -79,25 +79,25 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A2E31] via-[#0A2E31]/30 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A1C22] via-[#0A1C22]/30 to-transparent" />
 
-                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#0F383B]/90 backdrop-blur-md text-[#E5A823] text-[11px] font-bold uppercase tracking-wider border border-[#E5A823]/30">
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#0F2A33]/90 backdrop-blur-md text-[#8ACBE3] text-[11px] font-bold uppercase tracking-wider border border-[#8ACBE3]/30">
                     {card.category}
                   </span>
 
-                  <span className="absolute bottom-4 left-4 right-4 text-xs font-semibold text-stone-200 bg-[#082022]/80 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 flex items-center gap-2">
-                    <Calendar className="w-3.5 h-3.5 text-[#E5A823]" />
+                  <span className="absolute bottom-4 left-4 right-4 text-xs font-semibold text-stone-200 bg-[#08151A]/80 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 flex items-center gap-2">
+                    <Calendar className="w-3.5 h-3.5 text-[#76CBB0]" />
                     <span>{card.scheduleBadge}</span>
                   </span>
                 </div>
 
                 {/* Card Body */}
                 <div className="p-8">
-                  <h3 className="font-display text-2xl font-bold text-white mb-2 leading-snug group-hover:text-[#E5A823] transition-colors">
+                  <h3 className="font-display text-2xl font-bold text-white mb-2 leading-snug group-hover:text-[#76CBB0] transition-colors">
                     {card.title}
                   </h3>
 
-                  <p className="text-xs font-semibold text-[#E5A823] mb-4 italic">
+                  <p className="text-xs font-semibold text-[#76CBB0] mb-4 italic">
                     "{card.tagline}"
                   </p>
 
@@ -109,7 +109,7 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
                   <ul className="space-y-2.5 mb-6">
                     {card.highlights.map((item, idx) => (
                       <li key={idx} className="flex items-start gap-2.5 text-xs text-stone-200">
-                        <CheckCircle2 className="w-4 h-4 text-[#E5A823] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#76CBB0] shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -129,17 +129,17 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
                     });
                     setSelectedCard(card);
                   }}
-                  className="w-full py-3.5 rounded-xl bg-[#155256] hover:bg-[#1C696E] text-white font-bold text-xs uppercase tracking-wider transition-colors border border-[#E5A823]/30 flex items-center justify-center gap-2"
+                  className="w-full py-3.5 rounded-xl bg-[#2E7D68] hover:bg-[#256655] text-white font-bold text-xs uppercase tracking-wider transition-colors border border-[#76CBB0]/30 flex items-center justify-center gap-2"
                 >
                   <span>Detalles & Objetivos</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#E5A823]" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#76CBB0]" />
                 </button>
               </div>
             </div>
           ))}
         </div>
 
-        {/* CTA Button below grid in Mustard Yellow as requested */}
+        {/* CTA Button */}
         <div className="text-center mb-20">
           <button
             onClick={() => {
@@ -151,7 +151,7 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
               });
               onOpenBooking('Consulta de Horarios y Reservas', 'personas');
             }}
-            className="group inline-flex items-center justify-center gap-3 px-10 py-5 rounded-2xl bg-[#E5A823] hover:bg-[#D99B26] text-[#0F383B] font-extrabold text-sm uppercase tracking-wider shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 active:scale-95"
+            className="group inline-flex items-center justify-center gap-3 px-10 py-5 rounded-2xl bg-[#2E7D68] hover:bg-[#256655] text-white font-extrabold text-sm uppercase tracking-wider shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 active:scale-95"
           >
             <MessageCircle className="w-5 h-5 fill-current" />
             <span>Ver Horarios y Agendar</span>
@@ -160,10 +160,10 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
         </div>
 
         {/* Interactive Weekly Class Schedule Table */}
-        <div className="bg-[#0A2E31] rounded-3xl p-8 border border-[#1A5357] shadow-2xl">
+        <div className="bg-[#0A1C22] rounded-3xl p-8 border border-[#1A4B54] shadow-2xl">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-white/10">
             <div>
-              <div className="flex items-center gap-2 text-[#E5A823] text-xs font-bold uppercase tracking-widest mb-1">
+              <div className="flex items-center gap-2 text-[#8ACBE3] text-xs font-bold uppercase tracking-widest mb-1">
                 <Calendar className="w-4 h-4" />
                 <span>Horarios Semanales & Cupos</span>
               </div>
@@ -173,7 +173,7 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
             </div>
 
             {/* Modality Filter */}
-            <div className="flex items-center gap-2 bg-[#082022] p-1.5 rounded-xl border border-white/10">
+            <div className="flex items-center gap-2 bg-[#08151A] p-1.5 rounded-xl border border-white/10">
               <Filter className="w-4 h-4 text-stone-400 ml-2" />
               {(['Todos', 'Presencial', 'Online'] as const).map((mode) => (
                 <button
@@ -181,7 +181,7 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
                   onClick={() => handleFilterChange(mode)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
                     filterMode === mode
-                      ? 'bg-[#E5A823] text-[#0F383B]'
+                      ? 'bg-[#3B82A6] text-white'
                       : 'text-stone-300 hover:text-white'
                   }`}
                 >
@@ -195,27 +195,27 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
             {filteredSchedules.map((item) => (
               <div
                 key={item.id}
-                className="bg-[#0F383B] p-6 rounded-2xl border border-white/10 hover:border-[#E5A823]/40 transition-colors flex flex-col justify-between"
+                className="bg-[#132B33] p-6 rounded-2xl border border-white/10 hover:border-[#8ACBE3]/40 transition-colors flex flex-col justify-between"
               >
                 <div className="flex items-start justify-between gap-2 mb-3">
                   <div>
-                    <span className="inline-block px-2.5 py-1 rounded-md bg-[#155256] text-[#E5A823] font-bold text-[10px] uppercase tracking-wider mb-2">
+                    <span className="inline-block px-2.5 py-1 rounded-md bg-[#183B44] text-[#8ACBE3] font-bold text-[10px] uppercase tracking-wider mb-2">
                       {item.day}
                     </span>
                     <h4 className="font-display text-lg font-bold text-white">{item.className}</h4>
                   </div>
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-500/30">
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-500/30">
                     {item.spotsAvailable} cupos
                   </span>
                 </div>
 
                 <div className="space-y-1.5 text-xs text-stone-300 mb-6">
                   <div className="flex items-center gap-2">
-                    <Clock className="w-3.5 h-3.5 text-[#E5A823]" />
+                    <Clock className="w-3.5 h-3.5 text-[#76CBB0]" />
                     <span>{item.time}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-[#E5A823]" />
+                    <MapPin className="w-3.5 h-3.5 text-[#76CBB0]" />
                     <span>{item.location} ({item.mode})</span>
                   </div>
                 </div>
@@ -234,7 +234,7 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
                       'personas'
                     );
                   }}
-                  className="w-full py-2.5 rounded-xl bg-[#E5A823] hover:bg-[#D99B26] text-[#0F383B] font-extrabold text-xs uppercase tracking-wider transition-transform active:scale-95"
+                  className="w-full py-2.5 rounded-xl bg-[#2E7D68] hover:bg-[#256655] text-white font-extrabold text-xs uppercase tracking-wider transition-transform active:scale-95"
                 >
                   Reservar Cupo
                 </button>
@@ -247,7 +247,7 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
       {/* Class Details Modal */}
       {selectedCard && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0A2E31] rounded-3xl max-w-2xl w-full p-8 relative shadow-2xl border border-[#E5A823]/30 animate-in zoom-in-95 duration-200">
+          <div className="bg-[#0F2A33] rounded-3xl max-w-2xl w-full p-8 relative shadow-2xl border border-[#76CBB0]/40 animate-in zoom-in-95 duration-200">
             <button
               onClick={() => setSelectedCard(null)}
               className="absolute top-6 right-6 text-stone-400 hover:text-white text-xl font-bold"
@@ -255,7 +255,7 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
               ✕
             </button>
 
-            <span className="inline-block px-3 py-1 rounded-full bg-[#155256] text-[#E5A823] font-bold text-xs uppercase mb-4">
+            <span className="inline-block px-3 py-1 rounded-full bg-[#183B44] text-[#8ACBE3] font-bold text-xs uppercase mb-4">
               {selectedCard.category}
             </span>
 
@@ -265,14 +265,14 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
             <p className="text-stone-300 text-sm mb-6">{selectedCard.description}</p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-              <div className="p-4 rounded-xl bg-[#0F383B] border border-white/10">
-                <span className="text-[10px] uppercase font-bold text-[#E5A823] block">
+              <div className="p-4 rounded-xl bg-[#08151A] border border-white/10">
+                <span className="text-[10px] uppercase font-bold text-[#8ACBE3] block">
                   Nivel Requerido
                 </span>
                 <span className="text-xs font-bold text-white">{selectedCard.classDetails.level}</span>
               </div>
-              <div className="p-4 rounded-xl bg-[#0F383B] border border-white/10">
-                <span className="text-[10px] uppercase font-bold text-[#E5A823] block">
+              <div className="p-4 rounded-xl bg-[#08151A] border border-white/10">
+                <span className="text-[10px] uppercase font-bold text-[#8ACBE3] block">
                   Ubicación & Modalidad
                 </span>
                 <span className="text-xs font-bold text-white">
@@ -282,13 +282,13 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
             </div>
 
             <div className="mb-6">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#E5A823] mb-3">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#76CBB0] mb-3">
                 Objetivos de Aprendizaje:
               </h4>
               <ul className="space-y-2">
                 {selectedCard.classDetails.objectives.map((obj, i) => (
                   <li key={i} className="flex items-center gap-2 text-xs text-stone-200">
-                    <CheckCircle2 className="w-4 h-4 text-[#E5A823]" />
+                    <CheckCircle2 className="w-4 h-4 text-[#76CBB0]" />
                     <span>{obj}</span>
                   </li>
                 ))}
@@ -307,13 +307,13 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
                   setSelectedCard(null);
                   onOpenBooking(`Inscripción en: ${selectedCard.title}`, 'personas');
                 }}
-                className="flex-1 py-3.5 rounded-xl bg-[#E5A823] hover:bg-[#D99B26] text-[#0F383B] font-extrabold text-xs uppercase tracking-wider shadow-md"
+                className="flex-1 py-3.5 rounded-xl bg-[#2E7D68] hover:bg-[#256655] text-white font-extrabold text-xs uppercase tracking-wider shadow-md"
               >
                 Inscribirme Vía WhatsApp
               </button>
               <button
                 onClick={() => setSelectedCard(null)}
-                className="px-6 py-3.5 rounded-xl bg-[#155256] hover:bg-[#1A6267] text-white font-bold text-xs uppercase"
+                className="px-6 py-3.5 rounded-xl bg-[#183B44] hover:bg-[#224A54] text-white font-bold text-xs uppercase"
               >
                 Cerrar
               </button>

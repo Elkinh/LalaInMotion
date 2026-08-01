@@ -6,7 +6,7 @@ import { B2BSection } from './components/B2BSection';
 import { B2CSection } from './components/B2CSection';
 import { PortfolioReels } from './components/PortfolioReels';
 import { AboutCredentials } from './components/AboutCredentials';
-import { Testimonials } from './components/Testimonials';
+import { ArtistProfile } from './components/ArtistProfile';
 import { Footer } from './components/Footer';
 import { WhatsAppModal } from './components/WhatsAppModal';
 import { VideoModal } from './components/VideoModal';
@@ -55,7 +55,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5EBE1] text-[#2A2421] font-sans selection:bg-[#E5A823] selection:text-[#0F383B]">
+    <div className="min-h-screen bg-[#F2F7F6] text-[#17282F] font-sans selection:bg-[#2E7D68] selection:text-white">
       {/* 1. INITIAL LANDING SELECTOR SCREEN (Dynamic Animated Gradient) */}
       {activeView === 'selector' && (
         <LandingSelector onSelectView={setActiveView} />
@@ -74,13 +74,13 @@ export default function App() {
             {activeView === 'empresas' && (
               <>
                 <B2BSection onOpenBooking={handleOpenBooking} />
-                <div className="bg-[#0A2E31] py-12 px-6 text-center border-t border-white/10">
+                <div className="bg-[#0F2A33] py-12 px-6 text-center border-t border-white/10">
                   <p className="text-stone-300 text-sm mb-4">
                     ¿Deseas explorar también las opciones de clases individuales y talleres?
                   </p>
                   <button
                     onClick={() => setActiveView('personas')}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#E5A823] text-[#0F383B] font-bold text-xs uppercase tracking-wider hover:bg-[#D99B26] transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3B82A6] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#316F8F] transition-colors shadow-md"
                   >
                     <span>Ver Clases para Personas →</span>
                   </button>
@@ -91,13 +91,13 @@ export default function App() {
             {activeView === 'personas' && (
               <>
                 <B2CSection onOpenBooking={handleOpenBooking} />
-                <div className="bg-[#F5EBE1] py-12 px-6 text-center border-t border-[#C86D51]/20">
+                <div className="bg-[#EEF6F4] py-12 px-6 text-center border-t border-[#2E7D68]/20">
                   <p className="text-stone-700 text-sm mb-4">
                     ¿Buscas soluciones corporativas para tu empresa o equipo de trabajo?
                   </p>
                   <button
                     onClick={() => setActiveView('empresas')}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C86D51] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#B55C41] transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2E7D68] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#256655] transition-colors shadow-md"
                   >
                     <span>Ver Servicios Corporativos →</span>
                   </button>
@@ -109,11 +109,12 @@ export default function App() {
               <PortfolioReels onOpenVideo={handleOpenVideo} />
             )}
 
+            {activeView === 'artistico' && (
+              <ArtistProfile />
+            )}
+
             {activeView === 'acerca' && (
-              <>
-                <AboutCredentials />
-                <Testimonials />
-              </>
+              <AboutCredentials />
             )}
           </main>
 

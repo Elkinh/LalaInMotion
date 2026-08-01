@@ -4,10 +4,10 @@ import { Quote, Star, Building2, User } from 'lucide-react';
 
 export const Testimonials: React.FC = () => {
   return (
-    <section id="testimonios" className="py-20 bg-[#0A2E31] text-white border-t border-b border-white/10">
+    <section id="testimonios" className="py-20 bg-[#0F2A33] text-white border-t border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#155256] text-[#E5A823] text-xs font-bold uppercase tracking-widest mb-3 border border-[#E5A823]/30">
+          <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#183B44] text-[#76CBB0] text-xs font-bold uppercase tracking-widest mb-3 border border-[#76CBB0]/30">
             Impacto Comprobado
           </span>
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
@@ -19,12 +19,12 @@ export const Testimonials: React.FC = () => {
           {TESTIMONIALS.map((item) => (
             <div
               key={item.id}
-              className="bg-[#0F383B] p-8 rounded-3xl border border-[#1A5357] shadow-xl flex flex-col justify-between"
+              className="bg-[#132B33] p-8 rounded-3xl border border-[#1A4B54] shadow-xl flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <Quote className="w-8 h-8 text-[#E5A823]" />
-                  <div className="flex items-center gap-1 text-[#E5A823]">
+                  <Quote className="w-8 h-8 text-[#76CBB0]" />
+                  <div className="flex items-center gap-1 text-[#76CBB0]">
                     {[...Array(5)].map((_, i) => (
                       <Star key={i} className="w-3.5 h-3.5 fill-current" />
                     ))}
@@ -39,11 +39,11 @@ export const Testimonials: React.FC = () => {
               <div className="pt-4 border-t border-white/10 flex items-center justify-between">
                 <div>
                   <h4 className="font-display text-sm font-bold text-white">{item.author}</h4>
-                  <span className="text-xs text-[#E5A823] font-semibold block">{item.role}</span>
+                  <span className="text-xs text-[#8ACBE3] font-semibold block">{item.role}</span>
                   <span className="text-[11px] text-stone-400 block">{item.companyOrContext}</span>
                 </div>
 
-                <span className="p-2 rounded-xl bg-[#155256] text-[#E5A823]">
+                <span className="p-2 rounded-xl bg-[#183B44] text-[#76CBB0]">
                   {item.category === 'empresas' ? (
                     <Building2 className="w-4 h-4" />
                   ) : (
