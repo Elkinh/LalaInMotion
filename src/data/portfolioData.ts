@@ -13,10 +13,11 @@ import b2bSstImg from '../assets/images/b2b_sst_sketch_1785338838365.jpg';
 import b2cDanceLabImg from '../assets/images/b2c_dance_lab_1785338849724.jpg';
 
 export const ASSETS = {
+  logo: 'https://lh3.googleusercontent.com/d/1MNeHYxF3wTxgUqcmO4NYVqbzsRFRA5Kb',
   heroSplit: heroSplitImg,
   portrait: portraitImg,
   b2bSst: b2bSstImg,
-  b2cDanceLab: b2cDanceLabImg,
+  b2cDanceLab: 'https://lh3.googleusercontent.com/d/145PNfRBATE68M0MRT1YRtsZDRlWF7swt',
   b2bYoga: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=1200&q=80',
   b2bDirection: 'https://images.unsplash.com/photo-1508997449629-303059a039c0?auto=format&fit=crop&w=1200&q=80',
   b2cYoga: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=80',
@@ -31,6 +32,7 @@ export const B2B_SERVICES: ServiceCardB2B[] = [
     id: 'sst-sketches',
     title: 'Aprendizaje Didáctico en SST (Sketches y Rumboterapia)',
     category: 'Seguridad y Salud en el Trabajo',
+    imageUrl: 'https://lh3.googleusercontent.com/d/1sGsFOtpHGKkNAhZlgb3onuau3F8BYkC2',
     tagline: 'Teatro aplicado que transforma normas en hábitos vivos y memorables',
     description:
       'Experiencias de bienestar en puestos de trabajo a través de intervenciones escénicas itinerantes, sketches pedagógicos y rumboterapia. Un servicio diseñado para promover la ergonomía física, concientizar sobre el autocuidado, reducir el riesgo psicosocial y convertir las pausas activas en espacios de energía y salud.',
@@ -60,6 +62,7 @@ export const B2B_SERVICES: ServiceCardB2B[] = [
     id: 'bienestar-yoga',
     title: 'Bienestar Corporativo (Yoga)',
     category: 'Salud Somática & Manejo del Estrés',
+    imageUrl: 'https://lh3.googleusercontent.com/d/1611zRSD-TZ56Cj-XlQb14pdfP9H-9EMo',
     tagline: 'Regulación del sistema nervioso y movimiento en silla/tapete para oficinas',
     description:
       'Programas de yoga empresarial, alineación postural y respiración guiada (Pranayama) estructurados para mitigar el síndrome de Burnout, liberar tensión cervical y potenciar el enfoque mental.',
@@ -89,6 +92,7 @@ export const B2B_SERVICES: ServiceCardB2B[] = [
     id: 'creacion-direccion',
     title: 'Gestión , Creación y Dirección Escénica',
     category: 'Eventos & Team Building Artístico',
+    imageUrl: 'https://lh3.googleusercontent.com/d/1v-FGUH_CSMnjXT0a5Qlao6vl3z4xMvtS',
     tagline: 'Montajes a medida, lanzamientos de marca e integración mediante el cuerpo',
     description:
       'Concepto, coreografía y dirección artística para convención de ventas, celebraciones corporativas, flashmobs estratégicos y experiencias inmersivas que consolidan la identidad de marca.',
@@ -289,30 +293,57 @@ export const ACADEMIC_CREDENTIALS: AcademicCredential[] = [
 
 export const TESTIMONIALS: Testimonial[] = [
   {
-    id: 'test-1',
+    id: 'test-b2b-1',
     quote:
-      'Las pausas activas dramatizadas de Lala revolucionaron nuestra semana de la salud. Los colaboradores no solo se rieron, sino que incorporaron los estiramientos de forma permanente.',
+      'Las pausas activas dramatizadas de Lala revolucionaron nuestra semana de la salud. Los colaboradores no solo disfrutaron del espacio, sino que incorporaron la higiene postural de forma permanente.',
     author: 'Dra. Carolina Mendoza',
     role: 'Gerente de SST & Bienestar',
     companyOrContext: 'Empresa Multinacional de Tecnología',
     category: 'empresas',
   },
   {
-    id: 'test-2',
+    id: 'test-b2b-2',
     quote:
-      'El laboratorio de danza con Lala es el espacio más revelador para mi cuerpo. Su enfoque en el trabajo de suelo sin dolor me devolvió la libertad de moverme con potencia.',
+      'La intervención teatral en planta sobre prevención de riesgos biológicos y ergonómicos logró captar la atención de más de 200 operarios. Un éxito rotundo en recordación de protocolos.',
+    author: 'Ing. Roberto Gómez',
+    role: 'Director de Talento Humano & COPASST',
+    companyOrContext: 'Grupo Logístico e Industrial',
+    category: 'empresas',
+  },
+  {
+    id: 'test-b2b-3',
+    quote:
+      'El programa de Desk Yoga durante nuestro pico trimestral redujo significativamente la tensión y el cansancio acumulado en los equipos operativos. Su técnica y pedagogía son excepcionales.',
+    author: 'Sofía Morales',
+    role: 'Coordinadora de Desarrollo Organizacional',
+    companyOrContext: 'Sector Financiero & Banca',
+    category: 'empresas',
+  },
+  {
+    id: 'test-b2c-1',
+    quote:
+      'El laboratorio de danza con Lala es el espacio más revelador para mi cuerpo. Su enfoque en el trabajo de suelo sin dolor me devolvió la libertad de moverme con potencia y fluidez.',
     author: 'Mateo Restrepo',
     role: 'Bailarín & Alumno del Lab',
     companyOrContext: 'Comunidad LalaInMotion',
     category: 'personas',
   },
   {
-    id: 'test-3',
+    id: 'test-b2c-2',
     quote:
-      'El coaching escénico 1 a 1 transformó mi preparación para mi conferencia TEDx. Pasé del pánico postural a adueñarme por completo del escenario con serenidad.',
+      'El coaching escénico 1 a 1 transformó mi preparación para mis presentaciones públicas. Pasé de la tensión física a adueñarme del escenario con serenidad y proyección de voz.',
     author: 'Valeria Cárdenas',
     role: 'Consultora & Conferencista',
     companyOrContext: 'Coaching Escénico 1 a 1',
+    category: 'personas',
+  },
+  {
+    id: 'test-b2c-3',
+    quote:
+      'Sus clases de Yoga y Movimiento Consciente no solo corrigen mi postura diaria frente al computador, son mi refugio semanal para pausar, respirar y recargar energía con una guía cálida y experta.',
+    author: 'Camila Torres',
+    role: 'Arquitecta & Practicante Regular',
+    companyOrContext: 'Clases Presenciales & Online',
     category: 'personas',
   },
 ];

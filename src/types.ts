@@ -1,5 +1,5 @@
 export type ActiveFunnel = 'all' | 'empresas' | 'personas';
-export type ActiveView = 'selector' | 'empresas' | 'personas' | 'portafolio' | 'acerca' | 'artistico';
+export type ActiveView = 'selector' | 'empresas' | 'personas' | 'portafolio' | 'acerca' | 'artistico' | 'filosofia' | 'book';
 
 export interface ServiceCardB2B {
   id: string;
@@ -7,6 +7,7 @@ export interface ServiceCardB2B {
   category: string;
   tagline: string;
   description: string;
+  imageUrl?: string;
   features: string[];
   impactMetric: string;
   iconName: string;
@@ -92,4 +93,14 @@ export interface BookingModalState {
 export interface VideoModalState {
   isOpen: boolean;
   reel: ReelItem | null;
+}
+
+export interface CommentItem {
+  id: string;
+  section: 'empresas' | 'personas';
+  authorName: string;
+  authorRole?: string;
+  comment: string;
+  rating?: number;
+  createdAt: any;
 }

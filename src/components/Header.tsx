@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { ActiveView } from '../types';
-import { Menu, X, ArrowUpRight, MessageCircle, ArrowLeft } from 'lucide-react';
+import { Menu, X, ArrowUpRight, MessageCircle, ArrowLeft, ChevronDown } from 'lucide-react';
 import { trackEvent } from '../lib/analytics';
-import lalaLogo from '../assets/images/lala_logo_emblem_clean_1785621919567.jpg';
+import { ASSETS } from '../data/portfolioData';
 
 interface HeaderProps {
   activeView: ActiveView;
@@ -17,6 +17,7 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [artistDropdownOpen, setArtistDropdownOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,6 +36,7 @@ export const Header: React.FC<HeaderProps> = ({
     });
     setActiveView(view);
     setMobileMenuOpen(false);
+    setArtistDropdownOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -64,9 +66,9 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white shadow-md flex items-center justify-center shrink-0 border-2 border-white/30 group-hover:scale-105 transition-transform overflow-hidden">
               <img
-                src={lalaLogo}
+                src={ASSETS.logo}
                 alt="Lala In Motion Logo"
-                className="w-full h-full object-cover rounded-full scale-110"
+                className="w-full h-full object-cover rounded-full"
                 referrerPolicy="no-referrer"
               />
             </div>
@@ -76,8 +78,8 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
         </div>
 
-        {/* Navigation Links (Desktop: Portafolio, Perfil Artístico, Sobre Mí) */}
-        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-stone-200">
+        {/* Navigation Links (Desktop: Portafolio, Perfil Artístico with Submenu, Sobre Mí) */}
+        <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-stone-200">
           <button
             onClick={() => handleNav('portafolio')}
             className={`hover:text-[#8ACBE3] transition-colors ${
@@ -86,14 +88,51 @@ export const Header: React.FC<HeaderProps> = ({
           >
             Portafolio
           </button>
-          <button
-            onClick={() => handleNav('artistico')}
-            className={`hover:text-[#8ACBE3] transition-colors ${
-              activeView === 'artistico' ? 'text-[#8ACBE3] font-bold border-b-2 border-[#8ACBE3] pb-0.5' : ''
-            }`}
+
+          {/* Submenu Dropdown for Perfil Artístico */}
+          <div
+            className="relative py-2"
+            onMouseEnter={() => setArtistDropdownOpen(true)}
+            onMouseLeave={() => setArtistDropdownOpen(false)}
           >
-            Perfil Artístico
-          </button>
+            <button
+              onClick={() => setArtistDropdownOpen(!artistDropdownOpen)}
+              className={`flex items-center gap-1.5 hover:text-[#8ACBE3] transition-colors ${
+                activeView === 'artistico' || activeView === 'filosofia'
+                  ? 'text-[#8ACBE3] font-bold border-b-2 border-[#8ACBE3] pb-0.5'
+                  : ''
+              }`}
+            >
+              <span>Perfil Artístico</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${artistDropdownOpen ? 'rotate-180 text-[#8ACBE3]' : 'text-stone-400'}`} />
+            </button>
+
+            {/* Submenu Card */}
+            {artistDropdownOpen && (
+              <div className="absolute top-full left-0 w-60 bg-[#0F2A33] border border-[#163E48] rounded-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                <button
+                  onClick={() => handleNav('artistico')}
+                  className={`w-full text-left px-4 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors hover:bg-white/10 flex items-center justify-between ${
+                    activeView === 'artistico' ? 'text-[#8ACBE3] bg-white/5 font-bold' : 'text-stone-200 hover:text-white'
+                  }`}
+                >
+                  <span>Artist Statement</span>
+                  {activeView === 'artistico' && <span className="w-1.5 h-1.5 rounded-full bg-[#8ACBE3]" />}
+                </button>
+
+                <button
+                  onClick={() => handleNav('filosofia')}
+                  className={`w-full text-left px-4 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors hover:bg-white/10 flex items-center justify-between ${
+                    activeView === 'filosofia' ? 'text-[#8ACBE3] bg-white/5 font-bold' : 'text-stone-200 hover:text-white'
+                  }`}
+                >
+                  <span>Filosofía del Movimiento</span>
+                  {activeView === 'filosofia' && <span className="w-1.5 h-1.5 rounded-full bg-[#76CBB0]" />}
+                </button>
+              </div>
+            )}
+          </div>
+
           <button
             onClick={() => handleNav('acerca')}
             className={`hover:text-[#8ACBE3] transition-colors ${
@@ -148,20 +187,41 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="flex flex-col gap-3 text-stone-200 font-medium">
             <button
               onClick={() => handleNav('portafolio')}
-              className={`text-left py-2 hover:text-[#8ACBE3] ${
+              className={`text-left py-2 hover:text-[#8ACBE3] border-b border-white/10 ${
                 activeView === 'portafolio' ? 'text-[#8ACBE3] font-bold' : ''
               }`}
             >
               Portafolio
             </button>
-            <button
-              onClick={() => handleNav('artistico')}
-              className={`text-left py-2 hover:text-[#8ACBE3] ${
-                activeView === 'artistico' ? 'text-[#8ACBE3] font-bold' : ''
-              }`}
-            >
-              Perfil Artístico
-            </button>
+
+            {/* Perfil Artístico Submenu Group */}
+            <div className="border-b border-white/10 pb-3 pt-1 space-y-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#8ACBE3] flex items-center gap-1.5">
+                <span>Perfil Artístico</span>
+                <ChevronDown className="w-3.5 h-3.5 text-[#8ACBE3]" />
+              </div>
+              <div className="pl-3 flex flex-col gap-2 pt-1">
+                <button
+                  onClick={() => handleNav('artistico')}
+                  className={`text-left py-1 text-sm hover:text-[#8ACBE3] flex items-center gap-2 ${
+                    activeView === 'artistico' ? 'text-[#8ACBE3] font-bold' : 'text-stone-300'
+                  }`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8ACBE3]/60" />
+                  <span>Artist Statement</span>
+                </button>
+                <button
+                  onClick={() => handleNav('filosofia')}
+                  className={`text-left py-1 text-sm hover:text-[#8ACBE3] flex items-center gap-2 ${
+                    activeView === 'filosofia' ? 'text-[#8ACBE3] font-bold' : 'text-stone-300'
+                  }`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#76CBB0]/60" />
+                  <span>Filosofía del Movimiento</span>
+                </button>
+              </div>
+            </div>
+
             <button
               onClick={() => handleNav('acerca')}
               className={`text-left py-2 hover:text-[#8ACBE3] ${

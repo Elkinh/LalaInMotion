@@ -35,12 +35,48 @@
         }
       },
       "required": ["eventType", "elementId", "sessionId"]
+    },
+    "Comment": {
+      "title": "User Comment",
+      "description": "User or company feedback submitted on service sections",
+      "type": "object",
+      "properties": {
+        "section": {
+          "type": "string",
+          "description": "Service section: 'empresas' or 'personas'"
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Name of the person or company leaving the comment"
+        },
+        "authorRole": {
+          "type": "string",
+          "description": "Optional title, company, or role (e.g. SST Lead, Estudiante Yoga)"
+        },
+        "comment": {
+          "type": "string",
+          "description": "Feedback message or inquiry"
+        },
+        "rating": {
+          "type": "number",
+          "description": "Optional 1 to 5 star rating"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Firestore server timestamp"
+        }
+      },
+      "required": ["section", "authorName", "comment", "createdAt"]
     }
   },
   "firestore": {
     "/analytics_events/{eventId}": {
       "schema": "AnalyticsEvent",
       "description": "Collection of visitor interactions and behavioral tracking events"
+    },
+    "/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "Collection of community and corporate comments/reviews"
     }
   }
 }

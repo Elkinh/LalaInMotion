@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { B2C_SERVICES, CLASS_SCHEDULES } from '../data/portfolioData';
 import { ServiceCardB2C, ClassScheduleItem } from '../types';
+import { TestimonialsSection } from './TestimonialsSection';
+import { CommentsSection } from './CommentsSection';
+import { TopImageCarousel } from './TopImageCarousel';
 import {
   User,
   Sparkles,
@@ -46,6 +49,11 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
       <div className="absolute bottom-1/4 left-0 w-96 h-96 rounded-full bg-[#1A4B54]/60 blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Top Hero Crossfading Image Carousel */}
+        <div className="mb-14">
+          <TopImageCarousel variant="dark" />
+        </div>
+
         {/* Section Header */}
         <div className="max-w-3xl mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#183B44] text-[#8ACBE3] font-bold text-xs uppercase tracking-widest mb-4 border border-[#8ACBE3]/30">
@@ -242,60 +250,87 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
             ))}
           </div>
         </div>
+
+        {/* Testimonials Section for Personas */}
+        <div className="mt-16">
+          <TestimonialsSection category="personas" />
+        </div>
+
+        {/* Realtime Database Comments Section */}
+        <CommentsSection section="personas" />
       </div>
 
       {/* Class Details Modal */}
       {selectedCard && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0F2A33] rounded-3xl max-w-2xl w-full p-8 relative shadow-2xl border border-[#76CBB0]/40 animate-in zoom-in-95 duration-200">
-            <button
-              onClick={() => setSelectedCard(null)}
-              className="absolute top-6 right-6 text-stone-400 hover:text-white text-xl font-bold"
-            >
-              ✕
-            </button>
+        <div 
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelectedCard(null);
+          }}
+        >
+          <div className="bg-[#0F2A33] rounded-3xl max-w-2xl w-full max-h-[90vh] sm:max-h-[85vh] flex flex-col shadow-2xl border border-[#76CBB0]/40 animate-in zoom-in-95 duration-200 overflow-hidden">
+            {/* Modal Header */}
+            <div className="px-6 sm:px-8 py-4 border-b border-white/10 flex items-center justify-between bg-[#0F2A33] shrink-0">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#183B44] text-[#8ACBE3] font-bold text-xs uppercase">
+                {selectedCard.category}
+              </span>
+              <button
+                onClick={() => setSelectedCard(null)}
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-stone-300 hover:text-white flex items-center justify-center transition-colors font-bold text-sm"
+                aria-label="Cerrar ventana"
+              >
+                ✕
+              </button>
+            </div>
 
-            <span className="inline-block px-3 py-1 rounded-full bg-[#183B44] text-[#8ACBE3] font-bold text-xs uppercase mb-4">
-              {selectedCard.category}
-            </span>
-
-            <h3 className="font-display text-2xl font-extrabold text-white mb-2">
-              {selectedCard.title}
-            </h3>
-            <p className="text-stone-300 text-sm mb-6">{selectedCard.description}</p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-              <div className="p-4 rounded-xl bg-[#08151A] border border-white/10">
-                <span className="text-[10px] uppercase font-bold text-[#8ACBE3] block">
-                  Nivel Requerido
-                </span>
-                <span className="text-xs font-bold text-white">{selectedCard.classDetails.level}</span>
+            {/* Scrollable Body */}
+            <div className="overflow-y-auto p-6 sm:p-8 space-y-6 flex-1 divide-y divide-white/10">
+              <div>
+                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white mb-3 leading-snug">
+                  {selectedCard.title}
+                </h3>
+                <p className="text-stone-300 text-sm leading-relaxed">{selectedCard.description}</p>
               </div>
-              <div className="p-4 rounded-xl bg-[#08151A] border border-white/10">
-                <span className="text-[10px] uppercase font-bold text-[#8ACBE3] block">
-                  Ubicación & Modalidad
-                </span>
-                <span className="text-xs font-bold text-white">
-                  {selectedCard.classDetails.location}
-                </span>
+
+              <div className="pt-6">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#8ACBE3] mb-3">
+                  Detalles de la Práctica:
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                  <div className="p-4 rounded-xl bg-[#08151A] border border-white/10">
+                    <span className="text-[10px] uppercase font-bold text-[#8ACBE3] block mb-1">
+                      Nivel Requerido
+                    </span>
+                    <span className="text-xs font-bold text-white">{selectedCard.classDetails.level}</span>
+                  </div>
+                  <div className="p-4 rounded-xl bg-[#08151A] border border-white/10">
+                    <span className="text-[10px] uppercase font-bold text-[#8ACBE3] block mb-1">
+                      Ubicación & Modalidad
+                    </span>
+                    <span className="text-xs font-bold text-white">
+                      {selectedCard.classDetails.location}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-6">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#76CBB0] mb-3">
+                  Objetivos de Aprendizaje:
+                </h4>
+                <ul className="space-y-2.5">
+                  {selectedCard.classDetails.objectives.map((obj, i) => (
+                    <li key={i} className="flex items-start gap-2.5 text-xs text-stone-200">
+                      <CheckCircle2 className="w-4 h-4 text-[#76CBB0] shrink-0 mt-0.5" />
+                      <span>{obj}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
 
-            <div className="mb-6">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#76CBB0] mb-3">
-                Objetivos de Aprendizaje:
-              </h4>
-              <ul className="space-y-2">
-                {selectedCard.classDetails.objectives.map((obj, i) => (
-                  <li key={i} className="flex items-center gap-2 text-xs text-stone-200">
-                    <CheckCircle2 className="w-4 h-4 text-[#76CBB0]" />
-                    <span>{obj}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="pt-4 border-t border-white/10 flex gap-4">
+            {/* Sticky Footer */}
+            <div className="px-6 sm:px-8 py-4 border-t border-white/10 bg-[#0A1C22]/90 backdrop-blur-md flex flex-col sm:flex-row gap-3 shrink-0">
               <button
                 onClick={() => {
                   trackEvent({
@@ -307,13 +342,13 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
                   setSelectedCard(null);
                   onOpenBooking(`Inscripción en: ${selectedCard.title}`, 'personas');
                 }}
-                className="flex-1 py-3.5 rounded-xl bg-[#2E7D68] hover:bg-[#256655] text-white font-extrabold text-xs uppercase tracking-wider shadow-md"
+                className="flex-1 py-3.5 rounded-xl bg-[#2E7D68] hover:bg-[#256655] text-white font-extrabold text-xs uppercase tracking-wider shadow-md active:scale-98 transition-all flex items-center justify-center gap-2"
               >
-                Inscribirme Vía WhatsApp
+                <span>Inscribirme Vía WhatsApp</span>
               </button>
               <button
                 onClick={() => setSelectedCard(null)}
-                className="px-6 py-3.5 rounded-xl bg-[#183B44] hover:bg-[#224A54] text-white font-bold text-xs uppercase"
+                className="px-6 py-3.5 rounded-xl bg-[#183B44] hover:bg-[#224A54] text-white font-bold text-xs uppercase transition-colors"
               >
                 Cerrar
               </button>

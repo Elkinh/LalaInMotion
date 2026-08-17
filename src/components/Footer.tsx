@@ -1,8 +1,7 @@
 import React from 'react';
 import { MessageCircle, Instagram, Linkedin, Youtube, Mail, MapPin, ArrowUpRight } from 'lucide-react';
-import { WHATSAPP_PHONE } from '../data/portfolioData';
+import { WHATSAPP_PHONE, ASSETS } from '../data/portfolioData';
 import { trackEvent } from '../lib/analytics';
-import lalaLogo from '../assets/images/lala_logo_emblem_clean_1785621919567.jpg';
 
 interface FooterProps {
   onOpenBooking: (serviceTitle: string, category: 'empresas' | 'personas' | 'general') => void;
@@ -33,9 +32,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             <div className="flex items-center gap-3 font-display text-2xl font-bold">
               <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white shadow-md flex items-center justify-center shrink-0 border-2 border-white/30 overflow-hidden">
                 <img
-                  src={lalaLogo}
+                  src={ASSETS.logo}
                   alt="Lala In Motion Logo"
-                  className="w-full h-full object-cover rounded-full scale-110"
+                  className="w-full h-full object-cover rounded-full"
                   referrerPolicy="no-referrer"
                 />
               </div>

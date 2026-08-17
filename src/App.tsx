@@ -7,6 +7,7 @@ import { B2CSection } from './components/B2CSection';
 import { PortfolioReels } from './components/PortfolioReels';
 import { AboutCredentials } from './components/AboutCredentials';
 import { ArtistProfile } from './components/ArtistProfile';
+import { FilosofiaMovimiento } from './components/FilosofiaMovimiento';
 import { Footer } from './components/Footer';
 import { WhatsAppModal } from './components/WhatsAppModal';
 import { VideoModal } from './components/VideoModal';
@@ -107,6 +108,10 @@ export default function App() {
 
             {activeView === 'portafolio' && (
               <PortfolioReels onOpenVideo={handleOpenVideo} />
+            )}
+
+            {activeView === 'filosofia' && (
+              <FilosofiaMovimiento />
             )}
 
             {activeView === 'artistico' && (

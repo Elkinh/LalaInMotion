@@ -1,14 +1,58 @@
-import React from 'react';
-import { Building2, User, ArrowRight, Sparkles } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { Building2, User, ArrowRight, Sparkles, Menu, X, ChevronDown } from 'lucide-react';
 import { ActiveView } from '../types';
 import { trackEvent } from '../lib/analytics';
-import lalaLogo from '../assets/images/lala_logo_emblem_clean_1785621919567.jpg';
+import { ASSETS } from '../data/portfolioData';
 
 interface LandingSelectorProps {
   onSelectView: (view: ActiveView) => void;
 }
 
 export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }) => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [artistDropdownOpen, setArtistDropdownOpen] = useState(false);
+  const [useIframeFallback, setUseIframeFallback] = useState(false);
+  const [iframeKey, setIframeKey] = useState(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const driveFileId = '1pVn__U_Isqne_eHRC124hLOuugjK4vzz';
+
+  // Ensure seamless continuous looping on HTML5 video without visible controls
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const handleEnded = () => {
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    };
+
+    const handlePause = () => {
+      if (!video.ended) {
+        video.play().catch(() => {});
+      }
+    };
+
+    video.addEventListener('ended', handleEnded);
+    video.addEventListener('pause', handlePause);
+
+    // Initial play trigger
+    video.play().catch(() => {});
+
+    return () => {
+      video.removeEventListener('ended', handleEnded);
+      video.removeEventListener('pause', handlePause);
+    };
+  }, [useIframeFallback]);
+
+  // If iframe fallback is triggered, ensure periodic refresh to loop seamlessly
+  useEffect(() => {
+    if (!useIframeFallback) return;
+    const interval = setInterval(() => {
+      setIframeKey((prev) => prev + 1);
+    }, 25900);
+    return () => clearInterval(interval);
+  }, [useIframeFallback]);
+
   const handleSelect = (view: ActiveView, label: string) => {
     trackEvent({
       eventType: 'button_click',
@@ -16,34 +60,188 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
       elementText: label,
       category: 'landing_selector',
     });
+    setMobileMenuOpen(false);
+    setArtistDropdownOpen(false);
     onSelectView(view);
   };
 
   return (
-    <div className="relative min-h-screen w-full bg-dynamic-gradient flex flex-col justify-between p-6 sm:p-10 lg:p-16 text-white overflow-hidden select-none">
-      {/* Background Subtle Overlay Pattern */}
-      <div className="absolute inset-0 bg-black/25 backdrop-blur-[2px] pointer-events-none" />
+    <div className="relative min-h-screen w-full bg-[#0F2A33] flex flex-col justify-between p-6 sm:p-10 lg:p-16 text-white overflow-hidden select-none">
+      {/* Background Horizontal Looping Video from Google Drive - Clean & No Controls */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        {useIframeFallback ? (
+          <iframe
+            key={iframeKey}
+            src={`https://drive.google.com/file/d/${driveFileId}/preview?autoplay=1&mute=1&loop=1&controls=0`}
+            allow="autoplay; fullscreen"
+            className="w-[160vw] h-[160vh] -top-[30vh] -left-[30vw] absolute object-cover filter brightness-85 contrast-105 pointer-events-none border-0 select-none"
+            title="Lala In Motion Video de Fondo"
+          />
+        ) : (
+          <video
+            ref={videoRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            controls={false}
+            disablePictureInPicture
+            disableRemotePlayback
+            poster={ASSETS.heroSplit}
+            onEnded={() => {
+              if (videoRef.current) {
+                videoRef.current.currentTime = 0;
+                videoRef.current.play().catch(() => {});
+              }
+            }}
+            onError={() => setUseIframeFallback(true)}
+            className="w-full h-full object-cover object-center transform scale-105 filter brightness-85 contrast-105 transition-opacity duration-700 pointer-events-none"
+          >
+            {/* Google direct content streaming CDN */}
+            <source
+              src={`https://lh3.googleusercontent.com/d/${driveFileId}`}
+              type="video/mp4"
+            />
+            {/* Direct Google Drive video streams */}
+            <source
+              src={`https://drive.google.com/uc?export=download&id=${driveFileId}`}
+              type="video/mp4"
+            />
+            <source
+              src={`https://docs.google.com/uc?export=open&id=${driveFileId}`}
+              type="video/mp4"
+            />
+            {/* Fallback stage stream */}
+            <source
+              src="https://assets.mixkit.co/videos/preview/mixkit-female-dancer-performing-a-routine-on-stage-41525-large.mp4"
+              type="video/mp4"
+            />
+          </video>
+        )}
+        {/* Subtle crystal-clear overlay: reduced blur and soft gradient for high video sharpness & text contrast */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0B1A20]/50 via-[#0F2A33]/35 to-[#0B1A20]/65 pointer-events-none" />
+      </div>
 
-      {/* Top Header Logo */}
-      <header className="relative z-10 flex items-center justify-between w-full max-w-6xl mx-auto">
+      {/* Top Header Logo & Navigation Menu matching Header.tsx */}
+      <header className="relative z-20 w-full max-w-6xl mx-auto flex items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white shadow-xl flex items-center justify-center shrink-0 border-2 border-white/40 overflow-hidden">
+          <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white shadow-xl flex items-center justify-center shrink-0 border-2 border-white/40 overflow-hidden">
             <img
-              src={lalaLogo}
+              src={ASSETS.logo}
               alt="Lala In Motion Logo"
-              className="w-full h-full object-cover rounded-full scale-110"
+              className="w-full h-full object-cover rounded-full"
               referrerPolicy="no-referrer"
             />
           </div>
-          <span className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-white">
+          <span className="font-display font-extrabold text-xl sm:text-3xl tracking-tight text-white">
             Lala<span className="text-[#8ACBE3] font-light italic">InMotion</span>
           </span>
         </div>
 
-        <div className="hidden sm:flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-stone-200/80 bg-white/10 px-4 py-2 rounded-full border border-white/15 backdrop-blur-md">
-          <Sparkles className="w-3.5 h-3.5 text-[#76CBB0]" />
-          <span>Bogotá & Presencia Internacional</span>
-        </div>
+        {/* Desktop Page Selector Menu (matching Header.tsx styling) */}
+        <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-stone-200">
+          <button
+            onClick={() => handleSelect('portafolio', 'Menú Portafolio')}
+            className="hover:text-[#8ACBE3] transition-colors"
+          >
+            Portafolio
+          </button>
+
+          {/* Submenu Dropdown for Perfil Artístico */}
+          <div
+            className="relative py-2"
+            onMouseEnter={() => setArtistDropdownOpen(true)}
+            onMouseLeave={() => setArtistDropdownOpen(false)}
+          >
+            <button
+              onClick={() => setArtistDropdownOpen(!artistDropdownOpen)}
+              className="flex items-center gap-1.5 hover:text-[#8ACBE3] transition-colors"
+            >
+              <span>Perfil Artístico</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${artistDropdownOpen ? 'rotate-180 text-[#8ACBE3]' : 'text-stone-400'}`} />
+            </button>
+
+            {/* Submenu Card */}
+            {artistDropdownOpen && (
+              <div className="absolute top-full left-0 w-60 bg-[#0F2A33] border border-[#163E48] rounded-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                <button
+                  onClick={() => handleSelect('artistico', 'Menú Artist Statement')}
+                  className="w-full text-left px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-stone-200 hover:text-white hover:bg-white/10 transition-colors"
+                >
+                  Artist Statement
+                </button>
+
+                <button
+                  onClick={() => handleSelect('filosofia', 'Menú Filosofía del Movimiento')}
+                  className="w-full text-left px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-stone-200 hover:text-white hover:bg-white/10 transition-colors"
+                >
+                  Filosofía del Movimiento
+                </button>
+              </div>
+            )}
+          </div>
+
+          <button
+            onClick={() => handleSelect('acerca', 'Menú Sobre Mí')}
+            className="hover:text-[#8ACBE3] transition-colors"
+          >
+            Sobre Mí
+          </button>
+        </nav>
+
+        {/* Mobile Menu Toggle Button */}
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="md:hidden p-2 text-stone-200 hover:text-white rounded-lg focus:outline-none"
+          aria-label="Menu"
+        >
+          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
+
+        {/* Mobile Drawer Menu (matching Header.tsx styling) */}
+        {mobileMenuOpen && (
+          <div className="absolute top-16 left-0 right-0 z-30 bg-[#0F2A33]/95 border border-[#163E48] rounded-2xl px-6 py-5 space-y-3 animate-in slide-in-from-top duration-200 shadow-2xl md:hidden">
+            <div className="flex flex-col gap-3 text-stone-200 font-medium text-sm">
+              <button
+                onClick={() => handleSelect('portafolio', 'Menú Móvil Portafolio')}
+                className="text-left py-2 hover:text-[#8ACBE3] border-b border-white/10"
+              >
+                Portafolio
+              </button>
+
+              {/* Perfil Artístico Submenu Group */}
+              <div className="border-b border-white/10 pb-3 pt-1 space-y-2">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#8ACBE3] flex items-center gap-1.5">
+                  <span>Perfil Artístico</span>
+                  <ChevronDown className="w-3.5 h-3.5 text-[#8ACBE3]" />
+                </div>
+                <div className="pl-3 flex flex-col gap-2 pt-1">
+                  <button
+                    onClick={() => handleSelect('artistico', 'Menú Móvil Artist Statement')}
+                    className="text-left py-1 text-sm text-stone-300 hover:text-[#8ACBE3] flex items-center gap-2"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#8ACBE3]/60" />
+                    <span>Artist Statement</span>
+                  </button>
+                  <button
+                    onClick={() => handleSelect('filosofia', 'Menú Móvil Filosofía del Movimiento')}
+                    className="text-left py-1 text-sm text-stone-300 hover:text-[#8ACBE3] flex items-center gap-2"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#76CBB0]/60" />
+                    <span>Filosofía del Movimiento</span>
+                  </button>
+                </div>
+              </div>
+
+              <button
+                onClick={() => handleSelect('acerca', 'Menú Móvil Sobre Mí')}
+                className="text-left py-2 hover:text-[#8ACBE3]"
+              >
+                Sobre Mí
+              </button>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Center Selector Hero */}
@@ -122,22 +320,13 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
             </div>
           </div>
         </div>
-
-        {/* Direct Option to Go to Sobre Mí */}
-        <div className="mt-8 sm:mt-10">
-          <button
-            onClick={() => handleSelect('acerca', 'Navegar a Sobre Mí')}
-            className="text-stone-300 hover:text-white text-xs sm:text-sm font-semibold uppercase tracking-widest transition-colors hover:underline underline-offset-4"
-          >
-            SOBRE MÍ →
-          </button>
-        </div>
       </main>
 
       {/* Footer minimal info */}
-      <footer className="relative z-10 w-full max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between text-xs text-stone-300/80 pt-6 border-t border-white/10 gap-2">
+      <footer className="relative z-10 w-full max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between text-xs text-stone-300/80 pt-6 border-t border-white/10 gap-3">
         <span>© {new Date().getFullYear()} LalaInMotion — Arte, Movimiento & Bienestar.</span>
-        <div className="flex gap-4">
+        
+        <div className="flex items-center gap-2">
           <span>Bogotá, Colombia</span>
           <span>•</span>
           <span>Atención Directa WhatsApp</span>
