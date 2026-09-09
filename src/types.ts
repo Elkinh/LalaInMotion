@@ -1,5 +1,5 @@
 export type ActiveFunnel = 'all' | 'empresas' | 'personas';
-export type ActiveView = 'selector' | 'empresas' | 'personas' | 'portafolio' | 'acerca' | 'artistico' | 'filosofia' | 'book';
+export type ActiveView = 'selector' | 'empresas' | 'personas' | 'portafolio' | 'acerca' | 'artistico' | 'filosofia' | 'book' | 'en-escena' | 'reel';
 
 export interface ServiceCardB2B {
   id: string;

@@ -17,6 +17,7 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [proyectosDropdownOpen, setProyectosDropdownOpen] = useState(false);
   const [artistDropdownOpen, setArtistDropdownOpen] = useState(false);
 
   useEffect(() => {
@@ -36,6 +37,7 @@ export const Header: React.FC<HeaderProps> = ({
     });
     setActiveView(view);
     setMobileMenuOpen(false);
+    setProyectosDropdownOpen(false);
     setArtistDropdownOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -78,7 +80,7 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
         </div>
 
-        {/* Navigation Links (Desktop: Portafolio, Perfil Artístico with Submenu, Sobre Mí) */}
+        {/* Navigation Links (Desktop: Portafolio, Book, Proyectos [Dropdown], Perfil Artístico [Dropdown], Sobre Mí) */}
         <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-stone-200">
           <button
             onClick={() => handleNav('portafolio')}
@@ -89,7 +91,60 @@ export const Header: React.FC<HeaderProps> = ({
             Portafolio
           </button>
 
-          {/* Submenu Dropdown for Perfil Artístico */}
+          <button
+            onClick={() => handleNav('book')}
+            className={`hover:text-[#8ACBE3] transition-colors ${
+              activeView === 'book' ? 'text-[#8ACBE3] font-bold border-b-2 border-[#8ACBE3] pb-0.5' : ''
+            }`}
+          >
+            Book
+          </button>
+
+          {/* Submenu Dropdown for Proyectos (Reel, En Escena) */}
+          <div
+            className="relative py-2"
+            onMouseEnter={() => setProyectosDropdownOpen(true)}
+            onMouseLeave={() => setProyectosDropdownOpen(false)}
+          >
+            <button
+              onClick={() => setProyectosDropdownOpen(!proyectosDropdownOpen)}
+              className={`flex items-center gap-1.5 hover:text-[#8ACBE3] transition-colors ${
+                activeView === 'reel' || activeView === 'en-escena'
+                  ? 'text-[#8ACBE3] font-bold border-b-2 border-[#8ACBE3] pb-0.5'
+                  : ''
+              }`}
+            >
+              <span>Proyectos</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${proyectosDropdownOpen ? 'rotate-180 text-[#8ACBE3]' : 'text-stone-400'}`} />
+            </button>
+
+            {/* Proyectos Submenu Card */}
+            {proyectosDropdownOpen && (
+              <div className="absolute top-full left-0 w-56 bg-[#0F2A33] border border-[#163E48] rounded-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                <button
+                  onClick={() => handleNav('reel')}
+                  className={`w-full text-left px-4 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors hover:bg-white/10 flex items-center justify-between ${
+                    activeView === 'reel' ? 'text-[#8ACBE3] bg-white/5 font-bold' : 'text-stone-200 hover:text-white'
+                  }`}
+                >
+                  <span>Reel</span>
+                  {activeView === 'reel' && <span className="w-1.5 h-1.5 rounded-full bg-[#8ACBE3]" />}
+                </button>
+
+                <button
+                  onClick={() => handleNav('en-escena')}
+                  className={`w-full text-left px-4 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors hover:bg-white/10 flex items-center justify-between ${
+                    activeView === 'en-escena' ? 'text-[#8ACBE3] bg-white/5 font-bold' : 'text-stone-200 hover:text-white'
+                  }`}
+                >
+                  <span>En Escena</span>
+                  {activeView === 'en-escena' && <span className="w-1.5 h-1.5 rounded-full bg-[#8ACBE3]" />}
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Submenu Dropdown for Perfil Artístico (Artist Statement, Filosofía Del Movimiento) */}
           <div
             className="relative py-2"
             onMouseEnter={() => setArtistDropdownOpen(true)}
@@ -107,9 +162,9 @@ export const Header: React.FC<HeaderProps> = ({
               <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${artistDropdownOpen ? 'rotate-180 text-[#8ACBE3]' : 'text-stone-400'}`} />
             </button>
 
-            {/* Submenu Card */}
+            {/* Perfil Artístico Submenu Card */}
             {artistDropdownOpen && (
-              <div className="absolute top-full left-0 w-60 bg-[#0F2A33] border border-[#163E48] rounded-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+              <div className="absolute top-full left-0 w-64 bg-[#0F2A33] border border-[#163E48] rounded-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
                 <button
                   onClick={() => handleNav('artistico')}
                   className={`w-full text-left px-4 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors hover:bg-white/10 flex items-center justify-between ${
@@ -126,7 +181,7 @@ export const Header: React.FC<HeaderProps> = ({
                     activeView === 'filosofia' ? 'text-[#8ACBE3] bg-white/5 font-bold' : 'text-stone-200 hover:text-white'
                   }`}
                 >
-                  <span>Filosofía del Movimiento</span>
+                  <span>Filosofía Del Movimiento</span>
                   {activeView === 'filosofia' && <span className="w-1.5 h-1.5 rounded-full bg-[#76CBB0]" />}
                 </button>
               </div>
@@ -194,6 +249,43 @@ export const Header: React.FC<HeaderProps> = ({
               Portafolio
             </button>
 
+            <button
+              onClick={() => handleNav('book')}
+              className={`text-left py-2 hover:text-[#8ACBE3] border-b border-white/10 ${
+                activeView === 'book' ? 'text-[#8ACBE3] font-bold' : ''
+              }`}
+            >
+              Book
+            </button>
+
+            {/* Proyectos Submenu Group */}
+            <div className="border-b border-white/10 pb-3 pt-1 space-y-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#8ACBE3] flex items-center gap-1.5">
+                <span>Proyectos</span>
+                <ChevronDown className="w-3.5 h-3.5 text-[#8ACBE3]" />
+              </div>
+              <div className="pl-3 flex flex-col gap-2 pt-1">
+                <button
+                  onClick={() => handleNav('reel')}
+                  className={`text-left py-1 text-sm hover:text-[#8ACBE3] flex items-center gap-2 ${
+                    activeView === 'reel' ? 'text-[#8ACBE3] font-bold' : 'text-stone-300'
+                  }`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8ACBE3]/60" />
+                  <span>Reel</span>
+                </button>
+                <button
+                  onClick={() => handleNav('en-escena')}
+                  className={`text-left py-1 text-sm hover:text-[#8ACBE3] flex items-center gap-2 ${
+                    activeView === 'en-escena' ? 'text-[#8ACBE3] font-bold' : 'text-stone-300'
+                  }`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8ACBE3]/60" />
+                  <span>En Escena</span>
+                </button>
+              </div>
+            </div>
+
             {/* Perfil Artístico Submenu Group */}
             <div className="border-b border-white/10 pb-3 pt-1 space-y-2">
               <div className="text-xs font-bold uppercase tracking-wider text-[#8ACBE3] flex items-center gap-1.5">
@@ -217,7 +309,7 @@ export const Header: React.FC<HeaderProps> = ({
                   }`}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#76CBB0]/60" />
-                  <span>Filosofía del Movimiento</span>
+                  <span>Filosofía Del Movimiento</span>
                 </button>
               </div>
             </div>

@@ -10,6 +10,7 @@ interface LandingSelectorProps {
 
 export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [proyectosDropdownOpen, setProyectosDropdownOpen] = useState(false);
   const [artistDropdownOpen, setArtistDropdownOpen] = useState(false);
   const [useIframeFallback, setUseIframeFallback] = useState(false);
   const [iframeKey, setIframeKey] = useState(0);
@@ -61,6 +62,7 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
       category: 'landing_selector',
     });
     setMobileMenuOpen(false);
+    setProyectosDropdownOpen(false);
     setArtistDropdownOpen(false);
     onSelectView(view);
   };
@@ -147,7 +149,48 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
             Portafolio
           </button>
 
-          {/* Submenu Dropdown for Perfil Artístico */}
+          <button
+            onClick={() => handleSelect('book', 'Menú Book')}
+            className="hover:text-[#8ACBE3] transition-colors"
+          >
+            Book
+          </button>
+
+          {/* Submenu Dropdown for Proyectos (Reel, En Escena) */}
+          <div
+            className="relative py-2"
+            onMouseEnter={() => setProyectosDropdownOpen(true)}
+            onMouseLeave={() => setProyectosDropdownOpen(false)}
+          >
+            <button
+              onClick={() => setProyectosDropdownOpen(!proyectosDropdownOpen)}
+              className="flex items-center gap-1.5 hover:text-[#8ACBE3] transition-colors"
+            >
+              <span>Proyectos</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${proyectosDropdownOpen ? 'rotate-180 text-[#8ACBE3]' : 'text-stone-400'}`} />
+            </button>
+
+            {/* Proyectos Submenu Card */}
+            {proyectosDropdownOpen && (
+              <div className="absolute top-full left-0 w-56 bg-[#0F2A33] border border-[#163E48] rounded-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                <button
+                  onClick={() => handleSelect('reel', 'Menú Reel')}
+                  className="w-full text-left px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-stone-200 hover:text-white hover:bg-white/10 transition-colors"
+                >
+                  Reel
+                </button>
+
+                <button
+                  onClick={() => handleSelect('en-escena', 'Menú En Escena')}
+                  className="w-full text-left px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-stone-200 hover:text-white hover:bg-white/10 transition-colors"
+                >
+                  En Escena
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Submenu Dropdown for Perfil Artístico (Artist Statement, Filosofía Del Movimiento) */}
           <div
             className="relative py-2"
             onMouseEnter={() => setArtistDropdownOpen(true)}
@@ -163,7 +206,7 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
 
             {/* Submenu Card */}
             {artistDropdownOpen && (
-              <div className="absolute top-full left-0 w-60 bg-[#0F2A33] border border-[#163E48] rounded-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+              <div className="absolute top-full left-0 w-64 bg-[#0F2A33] border border-[#163E48] rounded-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
                 <button
                   onClick={() => handleSelect('artistico', 'Menú Artist Statement')}
                   className="w-full text-left px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-stone-200 hover:text-white hover:bg-white/10 transition-colors"
@@ -175,7 +218,7 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
                   onClick={() => handleSelect('filosofia', 'Menú Filosofía del Movimiento')}
                   className="w-full text-left px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-stone-200 hover:text-white hover:bg-white/10 transition-colors"
                 >
-                  Filosofía del Movimiento
+                  Filosofía Del Movimiento
                 </button>
               </div>
             )}
@@ -209,6 +252,37 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
                 Portafolio
               </button>
 
+              <button
+                onClick={() => handleSelect('book', 'Menú Móvil Book')}
+                className="text-left py-2 hover:text-[#8ACBE3] border-b border-white/10"
+              >
+                Book
+              </button>
+
+              {/* Proyectos Submenu Group */}
+              <div className="border-b border-white/10 pb-3 pt-1 space-y-2">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#8ACBE3] flex items-center gap-1.5">
+                  <span>Proyectos</span>
+                  <ChevronDown className="w-3.5 h-3.5 text-[#8ACBE3]" />
+                </div>
+                <div className="pl-3 flex flex-col gap-2 pt-1">
+                  <button
+                    onClick={() => handleSelect('reel', 'Menú Móvil Reel')}
+                    className="text-left py-1 text-sm text-stone-300 hover:text-[#8ACBE3] flex items-center gap-2"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#8ACBE3]/60" />
+                    <span>Reel</span>
+                  </button>
+                  <button
+                    onClick={() => handleSelect('en-escena', 'Menú Móvil En Escena')}
+                    className="text-left py-1 text-sm text-stone-300 hover:text-[#8ACBE3] flex items-center gap-2"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#8ACBE3]/60" />
+                    <span>En Escena</span>
+                  </button>
+                </div>
+              </div>
+
               {/* Perfil Artístico Submenu Group */}
               <div className="border-b border-white/10 pb-3 pt-1 space-y-2">
                 <div className="text-xs font-bold uppercase tracking-wider text-[#8ACBE3] flex items-center gap-1.5">
@@ -228,7 +302,7 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
                     className="text-left py-1 text-sm text-stone-300 hover:text-[#8ACBE3] flex items-center gap-2"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-[#76CBB0]/60" />
-                    <span>Filosofía del Movimiento</span>
+                    <span>Filosofía Del Movimiento</span>
                   </button>
                 </div>
               </div>

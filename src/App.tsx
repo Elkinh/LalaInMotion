@@ -8,6 +8,9 @@ import { PortfolioReels } from './components/PortfolioReels';
 import { AboutCredentials } from './components/AboutCredentials';
 import { ArtistProfile } from './components/ArtistProfile';
 import { FilosofiaMovimiento } from './components/FilosofiaMovimiento';
+import { BookSection } from './components/BookSection';
+import { EnEscenaSection } from './components/EnEscenaSection';
+import { ReelSection } from './components/ReelSection';
 import { Footer } from './components/Footer';
 import { WhatsAppModal } from './components/WhatsAppModal';
 import { VideoModal } from './components/VideoModal';
@@ -120,6 +123,18 @@ export default function App() {
 
             {activeView === 'acerca' && (
               <AboutCredentials />
+            )}
+
+            {activeView === 'book' && (
+              <BookSection onOpenBooking={handleOpenBooking} />
+            )}
+
+            {activeView === 'en-escena' && (
+              <EnEscenaSection onOpenBooking={handleOpenBooking} />
+            )}
+
+            {activeView === 'reel' && (
+              <ReelSection onOpenBooking={handleOpenBooking} />
             )}
           </main>
 
