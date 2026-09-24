@@ -1,8 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Building2, User, ArrowRight, Menu, X, ChevronDown } from 'lucide-react';
+import { Building2, User, ArrowRight, Menu, X, ChevronDown, Volume2, VolumeX } from 'lucide-react';
 import { ActiveView } from '../types';
 import { trackEvent } from '../lib/analytics';
 import { ASSETS } from '../data/portfolioData';
+import landingBackgroundVideo from '../assets/videos/landing-background.mp4';
 
 interface LandingSelectorProps {
   onSelectView: (view: ActiveView) => void;
@@ -13,6 +14,7 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
   const [proyectosDropdownOpen, setProyectosDropdownOpen] = useState(false);
   const [artistDropdownOpen, setArtistDropdownOpen] = useState(false);
   const [useIframeFallback, setUseIframeFallback] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(false);
   const [iframeKey, setIframeKey] = useState(0);
   const videoRef = useRef<HTMLVideoElement>(null);
   const driveFileId = '155XIl6zyP7Ud8ELk_AWh-4fV1eun5-fQ';
@@ -22,28 +24,37 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
     const video = videoRef.current;
     if (!video) return;
 
+    const playVideo = () => {
+      video.muted = !soundEnabled;
+      video.play().catch(() => {});
+    };
+
     const handleEnded = () => {
       video.currentTime = 0;
-      video.play().catch(() => {});
+      playVideo();
     };
 
     const handlePause = () => {
       if (!video.ended) {
-        video.play().catch(() => {});
+        playVideo();
       }
     };
 
     video.addEventListener('ended', handleEnded);
     video.addEventListener('pause', handlePause);
+    video.addEventListener('loadeddata', playVideo);
+    video.addEventListener('canplay', playVideo);
 
-    // Initial play trigger
-    video.play().catch(() => {});
+    // Try immediately and again when the remote source is ready.
+    playVideo();
 
     return () => {
       video.removeEventListener('ended', handleEnded);
       video.removeEventListener('pause', handlePause);
+      video.removeEventListener('loadeddata', playVideo);
+      video.removeEventListener('canplay', playVideo);
     };
-  }, [useIframeFallback]);
+  }, [soundEnabled, useIframeFallback]);
 
   // If iframe fallback is triggered, ensure periodic refresh to loop seamlessly
   useEffect(() => {
@@ -53,6 +64,17 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
     }, 25900);
     return () => clearInterval(interval);
   }, [useIframeFallback]);
+
+  const toggleSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const nextSoundEnabled = !soundEnabled;
+    video.muted = !nextSoundEnabled;
+    video.volume = 1;
+    setSoundEnabled(nextSoundEnabled);
+    video.play().catch(() => {});
+  };
 
   const handleSelect = (view: ActiveView, label: string) => {
     trackEvent({
@@ -86,30 +108,23 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
             loop
             muted
             playsInline
+            preload="auto"
             controls={false}
             disablePictureInPicture
             disableRemotePlayback
             onEnded={() => {
               if (videoRef.current) {
                 videoRef.current.currentTime = 0;
+                videoRef.current.muted = !soundEnabled;
                 videoRef.current.play().catch(() => {});
               }
             }}
             onError={() => setUseIframeFallback(true)}
             className="w-full h-full object-cover object-center transform scale-105 filter brightness-85 contrast-105 transition-opacity duration-700 pointer-events-none"
           >
-            {/* Google direct content streaming CDN */}
+            {/* Local MP4 avoids Drive's attachment response and viewer autoplay restrictions. */}
             <source
-              src={`https://lh3.googleusercontent.com/d/${driveFileId}`}
-              type="video/mp4"
-            />
-            {/* Direct Google Drive video streams */}
-            <source
-              src={`https://drive.google.com/uc?export=download&id=${driveFileId}`}
-              type="video/mp4"
-            />
-            <source
-              src={`https://docs.google.com/uc?export=open&id=${driveFileId}`}
+              src={landingBackgroundVideo}
               type="video/mp4"
             />
             {/* Fallback stage stream */}
@@ -302,6 +317,17 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
           </div>
         )}
       </header>
+
+      <button
+        type="button"
+        onClick={toggleSound}
+        disabled={useIframeFallback}
+        aria-label={soundEnabled ? 'Silenciar música' : 'Activar música'}
+        title={soundEnabled ? 'Silenciar música' : 'Activar música'}
+        className="fixed right-6 bottom-6 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-[#0F2A33]/75 text-white shadow-xl backdrop-blur-md transition-colors hover:bg-[#0F2A33] disabled:cursor-not-allowed disabled:opacity-50 sm:right-10 lg:right-16"
+      >
+        {soundEnabled ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
+      </button>
 
       {/* Center Selector Hero */}
       <main className="relative z-10 my-auto w-full max-w-6xl mx-auto text-center py-8 sm:py-12">
