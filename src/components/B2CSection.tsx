@@ -64,6 +64,14 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
                     src={card.imageUrl}
                     alt={card.title}
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    style={{
+                      objectPosition:
+                        card.id === 'laboratorio-danza'
+                          ? 'center 60%'
+                          : card.id === 'coaching-escenico'
+                            ? 'center 90%'
+                            : 'center',
+                    }}
                     referrerPolicy="no-referrer"
                   />
                 </div>

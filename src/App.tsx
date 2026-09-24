@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ActiveView, BookingModalState } from './types';
 import { LandingSelector } from './components/LandingSelector';
 import { Header } from './components/Header';

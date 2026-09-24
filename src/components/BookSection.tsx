@@ -2,13 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight, MessageCircle, Camera } from 'lucide-react';
 import { trackEvent } from '../lib/analytics';
 
-import lalaAboutPortrait from '../assets/images/lala_about_portrait_1785346977059.jpg';
-import lalaHeroSplit from '../assets/images/lala_hero_split_1785338811390.jpg';
-import lalaPortraitArtist from '../assets/images/lala_portrait_artist_1785338826056.jpg';
-import lalaPortraitNew from '../assets/images/lala_portrait_new_1785346842861.jpg';
-import b2cDanceLab from '../assets/images/b2c_dance_lab_1785338849724.jpg';
-import b2bSstSketch from '../assets/images/b2b_sst_sketch_1785338838365.jpg';
-
 export interface BookPhoto {
   id: string;
   url: string;
@@ -17,75 +10,150 @@ export interface BookPhoto {
 
 export const BOOK_PHOTOS: BookPhoto[] = [
   {
-    id: 'book-1',
-    url: 'https://lh3.googleusercontent.com/d/18uPrOYDutXegQ12cHDEyj9k8TL9D_QmM',
+    id: 'book-artistico-13',
+    url: 'https://lh3.googleusercontent.com/d/1Q3o0NgON1NeDpBmhowYJprsg8kJzGifc',
     category: 'artistico',
   },
   {
-    id: 'book-2',
-    url: 'https://lh3.googleusercontent.com/d/1w5vvhecYREKsxSuFUOo-gtPk2d3kzk4_',
-    category: 'bienestar',
-  },
-  {
-    id: 'book-3',
-    url: 'https://lh3.googleusercontent.com/d/12SNYlboHbtPkyTnvVT9Q9uDf7Muy30N3',
+    id: 'book-artistico-14',
+    url: 'https://lh3.googleusercontent.com/d/16hH74IG-zv7RPVp9NAdDYXITnEoLFZSs',
     category: 'artistico',
   },
   {
-    id: 'book-4',
-    url: 'https://lh3.googleusercontent.com/d/1suiH3-nEhLDvxsuXMHKy3mkupr_0GiwA',
+    id: 'book-artistico-15',
+    url: 'https://lh3.googleusercontent.com/d/1e68ugJzXmidoNed1lAsYiDduHwy0dylg',
     category: 'artistico',
   },
   {
-    id: 'book-5',
-    url: 'https://lh3.googleusercontent.com/d/1BFabeARZXs8jPO91TXHyChmsS3xFPnd-',
-    category: 'bienestar',
-  },
-  {
-    id: 'book-6',
-    url: 'https://lh3.googleusercontent.com/d/1Ds-ngyIqRD12uDPWvCriu-1gerSJBT2y',
-    category: 'bienestar',
-  },
-  {
-    id: 'book-7',
-    url: lalaPortraitNew,
+    id: 'book-artistico-16',
+    url: 'https://lh3.googleusercontent.com/d/1dRVliNAKI2iDdHF2fPIXPwT4lKheHw1S',
     category: 'artistico',
   },
   {
-    id: 'book-8',
-    url: lalaPortraitArtist,
+    id: 'book-artistico-17',
+    url: 'https://lh3.googleusercontent.com/d/1yfGTL2_4UH7ev9fyFPHtD6swMOWFZ1oW',
     category: 'artistico',
   },
   {
-    id: 'book-9',
-    url: lalaAboutPortrait,
-    category: 'bienestar',
+    id: 'book-artistico-18',
+    url: 'https://lh3.googleusercontent.com/d/199R-tMEjRnFTPWqGWlQlfjFfi_xnHO0G',
+    category: 'artistico',
   },
   {
-    id: 'book-10',
+    id: 'book-artistico-19',
+    url: 'https://lh3.googleusercontent.com/d/19rF8h2eb6f8B-8ANSfyWvmzoX9_CLrQr',
+    category: 'artistico',
+  },
+  {
+    id: 'book-artistico-20',
+    url: 'https://lh3.googleusercontent.com/d/1krFPorf34eaynpEF_RNCBYbsflXB4v6V',
+    category: 'artistico',
+  },
+  {
+    id: 'book-artistico-21',
+    url: 'https://lh3.googleusercontent.com/d/1OjrjddTf4n756-oB92_sA3B_aawfqiUR',
+    category: 'artistico',
+  },
+  {
+    id: 'book-artistico-22',
+    url: 'https://lh3.googleusercontent.com/d/1Ol6n2OcMpoDVYGQdJSz2ApHaHztVLXlM',
+    category: 'artistico',
+  },
+    {
+    id: 'book-artistico-1',
+    url: 'https://lh3.googleusercontent.com/d/16RIvC3oR2x2Yk-iNsQGrV4PyIEBqjZky',
+    category: 'artistico',
+  },
+  {
+    id: 'book-artistico-2',
+    url: 'https://lh3.googleusercontent.com/d/15Livb5trnbHw7NZiD2Iy4jW-7V2GDp8L',
+    category: 'artistico',
+  },
+  {
+    id: 'book-artistico-3',
+    url: 'https://lh3.googleusercontent.com/d/1TLUADKd4_Lh8Trki_z549SfNmS6r3Kig',
+    category: 'artistico',
+  },
+  {
+    id: 'book-artistico-4',
+    url: 'https://lh3.googleusercontent.com/d/1sFWRCZvTR82U7NL__4j7_XcNZZSnLMk4',
+    category: 'artistico',
+  },
+  {
+    id: 'book-artistico-5',
+    url: 'https://lh3.googleusercontent.com/d/1aEGtpJBWxTqzEjcfAEjWfWuWkkS9sWlh',
+    category: 'artistico',
+  },
+  {
+    id: 'book-artistico-6',
+    url: 'https://lh3.googleusercontent.com/d/1kPpearMvm55Px1UAKo7azEh8NGg8IF6v',
+    category: 'artistico',
+  },
+  {
+    id: 'book-artistico-7',
+    url: 'https://lh3.googleusercontent.com/d/1uGP1NDb3f9euRpsiOA3SUVo8HaFYcnwY',
+    category: 'artistico',
+  },
+  {
+    id: 'book-artistico-8',
     url: 'https://lh3.googleusercontent.com/d/145PNfRBATE68M0MRT1YRtsZDRlWF7swt',
     category: 'artistico',
   },
   {
-    id: 'book-11',
-    url: lalaHeroSplit,
+    id: 'book-artistico-9',
+    url: 'https://lh3.googleusercontent.com/d/12rr77jkvSiQDFuFdErHso0RPg7VRC_3S',
     category: 'artistico',
   },
   {
-    id: 'book-12',
+    id: 'book-artistico-10',
+    url: 'https://lh3.googleusercontent.com/d/1DJYujVVFChQmB3PGo-u-rbK_wzc4eTdx',
+    category: 'artistico',
+  },
+  {
+    id: 'book-artistico-11',
+    url: 'https://lh3.googleusercontent.com/d/1ayL9vAafjLAzSLwsbn3Qw_YbF-i31G8f',
+    category: 'artistico',
+  },
+  {
+    id: 'book-artistico-12',
+    url: 'https://lh3.googleusercontent.com/d/1LjIDxwh3BSQ-0DKY6jmgxnPrZPHI1wZu',
+    category: 'artistico',
+  },
+  {
+    id: 'book-bienestar-1',
     url: 'https://lh3.googleusercontent.com/d/1sGsFOtpHGKkNAhZlgb3onuau3F8BYkC2',
     category: 'bienestar',
   },
   {
-    id: 'book-13',
-    url: b2cDanceLab,
+    id: 'book-bienestar-2',
+    url: 'https://lh3.googleusercontent.com/d/1Ils6PsmeFcpqTYoCT-aO3ofJYrO4veLy',
     category: 'bienestar',
   },
   {
-    id: 'book-14',
-    url: b2bSstSketch,
+    id: 'book-bienestar-3',
+    url: 'https://lh3.googleusercontent.com/d/18uPrOYDutXegQ12cHDEyj9k8TL9D_QmM',
     category: 'bienestar',
   },
+  {
+    id: 'book-bienestar-4',
+    url: 'https://lh3.googleusercontent.com/d/1e1O-aAVamBbj9T9f_MqDE4Nper8hju_z',
+    category: 'bienestar',
+  },
+  {
+    id: 'book-bienestar-5',
+    url: 'https://lh3.googleusercontent.com/d/17nN3BJkIVDxC1wSGBStAvv7k2O-eC5w-',
+    category: 'bienestar',
+  },
+  {
+    id: 'book-bienestar-6',
+    url: 'https://lh3.googleusercontent.com/d/1Lv4_jfItrFLriR6AoSa6hLo3wXUKwfbI',
+    category: 'bienestar',
+  },
+  {
+    id: 'book-bienestar-7',
+    url: 'https://lh3.googleusercontent.com/d/1bIuQvne0SUxK7xuNRsXw7N9dWGRMOUn5',
+    category: 'bienestar',
+  }
 ];
 
 interface BookSectionProps {

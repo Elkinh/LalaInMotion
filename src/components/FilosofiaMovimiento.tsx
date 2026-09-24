@@ -2,16 +2,9 @@ import React from 'react';
 import { ExternalLink, Sparkles, Disc, Flame, ArrowUpRight } from 'lucide-react';
 import { trackEvent } from '../lib/analytics';
 
-// Images imported from assets and Google Drive
-import imageHeroSplit from '../assets/images/lala_hero_split_1785338811390.jpg';
-import imageAboutPortrait from '../assets/images/lala_about_portrait_1785346977059.jpg';
-import imagePortraitNew from '../assets/images/lala_portrait_new_1785346842861.jpg';
-import imageSstSketch from '../assets/images/b2b_sst_sketch_1785338838365.jpg';
-
-// Google Drive Direct Image Links
+// Google Drive direct image URLs. The /file/d/.../view URL returns an HTML page.
 const imageYoSuperior = 'https://lh3.googleusercontent.com/d/1nD7Bf3LeYfb_NXT2K24Mw00h75pQTuUj';
-const imageHouseFeeling = 'https://lh3.googleusercontent.com/d/145PNfRBATE68M0MRT1YRtsZDRlWF7swt';
-
+const imageHouseFeeling = 'https://lh3.googleusercontent.com/d/10v6nA4_FDO0dExxIzfh0cCG8dvB-hVw6';
 const galleryImage1 = 'https://lh3.googleusercontent.com/d/1oZ-iUoOc2R6iHfRt3XQGuHRXTRKOYVqL';
 const galleryImage2 = 'https://lh3.googleusercontent.com/d/1YfHOPhsAGjWvIz5K7ZVZoZQEXHnl5bUm';
 const galleryImage3 = 'https://lh3.googleusercontent.com/d/1WQKVddLgq87rVSAp2iVbCnFpVCm6j_ky';

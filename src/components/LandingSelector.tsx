@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Building2, User, ArrowRight, Sparkles, Menu, X, ChevronDown } from 'lucide-react';
+import { Building2, User, ArrowRight, Menu, X, ChevronDown } from 'lucide-react';
 import { ActiveView } from '../types';
 import { trackEvent } from '../lib/analytics';
 import { ASSETS } from '../data/portfolioData';
@@ -15,7 +15,7 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
   const [useIframeFallback, setUseIframeFallback] = useState(false);
   const [iframeKey, setIframeKey] = useState(0);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const driveFileId = '1pVn__U_Isqne_eHRC124hLOuugjK4vzz';
+  const driveFileId = '155XIl6zyP7Ud8ELk_AWh-4fV1eun5-fQ';
 
   // Ensure seamless continuous looping on HTML5 video without visible controls
   useEffect(() => {
@@ -89,7 +89,6 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
             controls={false}
             disablePictureInPicture
             disableRemotePlayback
-            poster={ASSETS.heroSplit}
             onEnded={() => {
               if (videoRef.current) {
                 videoRef.current.currentTime = 0;

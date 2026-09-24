@@ -1,6 +1,6 @@
 import React from 'react';
 import { Sparkles, ExternalLink, Music2, Disc } from 'lucide-react';
-import portraitArtist from '../assets/images/lala_portrait_artist_1785338826056.jpg';
+const portraitArtist = 'https://lh3.googleusercontent.com/d/199R-tMEjRnFTPWqGWlQlfjFfi_xnHO0G';
 
 export const ArtistProfile: React.FC = () => {
   return (

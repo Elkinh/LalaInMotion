@@ -5,24 +5,9 @@ import {
   Testimonial,
 } from '../types';
 
-import heroSplitImg from '../assets/images/lala_hero_split_1785338811390.jpg';
-import portraitImg from '../assets/images/lala_about_portrait_1785346977059.jpg';
-import b2bSstImg from '../assets/images/b2b_sst_sketch_1785338838365.jpg';
-import b2cDanceLabImg from '../assets/images/b2c_dance_lab_1785338849724.jpg';
-
 export const ASSETS = {
   logo: 'https://lh3.googleusercontent.com/d/1MNeHYxF3wTxgUqcmO4NYVqbzsRFRA5Kb',
-  heroSplit: heroSplitImg,
-  portrait: portraitImg,
-  b2bSst: b2bSstImg,
-  b2cDanceLab: 'https://lh3.googleusercontent.com/d/145PNfRBATE68M0MRT1YRtsZDRlWF7swt',
-  b2bYoga: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=1200&q=80',
-  b2bDirection: 'https://images.unsplash.com/photo-1508997449629-303059a039c0?auto=format&fit=crop&w=1200&q=80',
-  b2cYoga: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=80',
-  b2cCoaching: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=80',
-  videoCorporateThumb: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80',
-  videoScenicThumb: 'https://images.unsplash.com/photo-1508807526345-15e9b5f4eaff?auto=format&fit=crop&w=1000&q=80',
-  videoYogaThumb: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=80',
+  portrait: 'https://lh3.googleusercontent.com/d/1DJYujVVFChQmB3PGo-u-rbK_wzc4eTdx',
 };
 
 export const B2B_SERVICES: ServiceCardB2B[] = [
@@ -43,8 +28,6 @@ export const B2B_SERVICES: ServiceCardB2B[] = [
     impactMetric: '-45% Incidencia de fatiga muscular postural',
     iconName: 'Theater',
     bgGradient: 'from-[#F2F7F6] to-[#E5EFEF]',
-    recommendedFor: 'Comités Paritarios (COPASST), Directores de Gestión Humana y SST',
-    ctaText: 'Solicitar Ficha Técnica SST',
     technicalDetails: {
       duration: 'Sesiones de 20 min a workshops de 2 horas',
       modality: 'Presencial en sedes / plantas / oficinas',
@@ -73,8 +56,6 @@ export const B2B_SERVICES: ServiceCardB2B[] = [
     impactMetric: '+88% Sensación de calma y vitalidad reportada',
     iconName: 'HeartPulse',
     bgGradient: 'from-[#F2F7F6] to-[#E2EFEA]',
-    recommendedFor: 'Equipos corporativos, tech hubs, ejecutivos y semanas de bienestar',
-    ctaText: 'Diseñar Plan de Yoga Empresarial',
     technicalDetails: {
       duration: '30 a 60 minutos por sesión',
       modality: 'Presencial en sala o Virtual vía Teams/Zoom',
@@ -103,8 +84,6 @@ export const B2B_SERVICES: ServiceCardB2B[] = [
     impactMetric: 'Experiencias de alto impacto y cohesión',
     iconName: 'Sparkles',
     bgGradient: 'from-[#EBF3F2] to-[#DDECE8]',
-    recommendedFor: 'Áreas de Comunicaciones, Eventos Institucionales y Marketing',
-    ctaText: 'Cotizar Proyecto Escénico',
     technicalDetails: {
       duration: 'Proyectos desde 2 semanas de montaje hasta evento final',
       modality: 'Presencial / Teatros / Salones de eventos',
@@ -132,13 +111,9 @@ export const B2C_SERVICES: ServiceCardB2C[] = [
       'Pranayama y meditación para calmar la mente',
       'Espacio seguro para todos los niveles de experiencia',
     ],
-    imageUrl: ASSETS.b2cYoga,
-    scheduleBadge: 'Martes & Jueves | Presencial & Online',
-    ctaText: 'Ver Horarios y Agendar',
+    imageUrl: 'https://lh3.googleusercontent.com/d/1611zRSD-TZ56Cj-XlQb14pdfP9H-9EMo',
     classDetails: {
       level: 'Apto para principiantes e intermedios',
-      modality: 'Presencial (Estudio) / Online en vivo',
-      duration: '75 minutos por clase',
       location: 'Sede Chapinero / Modalidad Virtual',
       objectives: [
         'Flexibilidad funcional de columna y caderas',
@@ -160,13 +135,9 @@ export const B2C_SERVICES: ServiceCardB2C[] = [
       'Pautas de improvisación y composición coreográfica',
       'Desarrollo de resistencia, elasticidad y dinamismo',
     ],
-    imageUrl: ASSETS.b2cDanceLab,
-    scheduleBadge: 'Sábados Intensivos | Nivel Mixto & Avanzado',
-    ctaText: 'Reservar mi Cupo en el Lab',
+    imageUrl: 'https://lh3.googleusercontent.com/d/1krFPorf34eaynpEF_RNCBYbsflXB4v6V',
     classDetails: {
       level: 'Nivel Mixto (Con o sin experiencia previa)',
-      modality: 'Presencial en estudio de danza con piso de madera amortiguado',
-      duration: '2 horas de entrenamiento e investigación',
       location: 'Estudio Central de Artes Escénicas',
       objectives: [
         'Dominio de entradas y salidas del piso sin impacto',
@@ -188,13 +159,9 @@ export const B2C_SERVICES: ServiceCardB2C[] = [
       'Preparación de monólogos, solos de danza o conferencias de alto valor',
       'Uso consciente de la voz en movimiento',
     ],
-    imageUrl: ASSETS.b2cCoaching,
-    scheduleBadge: 'Sesiones 1 a 1 | Agenda Personalizada',
-    ctaText: 'Agendar Diagnóstico 1 a 1',
+    imageUrl: 'https://lh3.googleusercontent.com/d/1bKyShVUPhWy4SWH-lyMKMFGcJWjnrtXp',
     classDetails: {
       level: 'Personalizado según metas individuales',
-      modality: 'Presencial / Híbrido',
-      duration: 'Sesiones individuales de 60 o 90 minutos',
       location: 'Sede Privada o Modalidad Online',
       objectives: [
         'Seguridad y presencia ante cualquier audiencia',
@@ -209,7 +176,6 @@ export const ACADEMIC_CREDENTIALS: AcademicCredential[] = [
   {
     title: 'Maestra en Artes Escénicas',
     institution: 'Pontificia Universidad Javeriana',
-    type: 'Pregrado Universitario de Alto Rigor',
     description:
       'Formación integral en actuación, danza, creación escénica y pedagogía artística.',
     skills: ['Dirección Escénica', 'Gestión Cultural', 'Pedagogía', 'Creación y Colaboraciones','Experiencias Artisticas'],
@@ -219,7 +185,6 @@ export const ACADEMIC_CREDENTIALS: AcademicCredential[] = [
   {
     title: 'Certificación Internacional Yoga 200h (RYT 200)',
     institution: 'Yoga Alliance Accredited School',
-    type: 'Certificación Profesional Internacional',
     description:
       'Especialización en Hatha Vinyasa Yoga, biomecánica funcional de la columna, filosofía oriental y conducción de prácticas somáticas seguras e incluyentes.',
     skills: ['Vinyasa Flow', 'Pranayama & Meditación', 'Alineación Biomecánica', 'Anatomía Funcional'],
@@ -229,7 +194,6 @@ export const ACADEMIC_CREDENTIALS: AcademicCredential[] = [
   {
     title: 'Experta En Gestión y Creación De Proyectos Artísticos Empresariales',
     institution: 'Bienestar y arte',
-    type: 'Especialización Pedagógica Empresarial',
     description:
       'Diseño y gestión de proyectos artísticos que integran bienestar, cultura y desarrollo humano para organizaciones y comunidades.',
     skills: ['Arte Lúdico', 'Activaciones De Marca', 'Arte Con SST', 'Bienestar Artístico'],

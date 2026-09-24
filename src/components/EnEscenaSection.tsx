@@ -1,11 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Maximize2, X, ChevronLeft, ChevronRight, MessageCircle, Film } from 'lucide-react';
 import { trackEvent } from '../lib/analytics';
-import lalaHeroSplit from '../assets/images/lala_hero_split_1785338811390.jpg';
-import lalaPortraitArtist from '../assets/images/lala_portrait_artist_1785338826056.jpg';
-import lalaPortraitNew from '../assets/images/lala_portrait_new_1785346842861.jpg';
-import lalaAboutPortrait from '../assets/images/lala_about_portrait_1785346977059.jpg';
-import b2cDanceLab from '../assets/images/b2c_dance_lab_1785338849724.jpg';
 
 export interface ScenicWork {
   id: string;
@@ -14,7 +9,6 @@ export interface ScenicWork {
   details: string;
   images: string[];
   year: string;
-  genre: string;
   description: string;
 }
 
@@ -25,13 +19,14 @@ export const SCENIC_WORKS: ScenicWork[] = [
     title: 'Trimodias',
     details: 'Ensamble de Danza. 2025',
     images: [
-      'https://lh3.googleusercontent.com/d/145PNfRBATE68M0MRT1YRtsZDRlWF7swt',
-      'https://lh3.googleusercontent.com/d/12SNYlboHbtPkyTnvVT9Q9uDf7Muy30N3',
-      b2cDanceLab,
-      'https://lh3.googleusercontent.com/d/1suiH3-nEhLDvxsuXMHKy3mkupr_0GiwA',
+      'https://lh3.googleusercontent.com/d/19VdHC5cB0GjSucM0j5_encinBrQjUEKv',
+      'https://lh3.googleusercontent.com/d/1Ds-ngyIqRD12uDPWvCriu-1gerSJBT2y',
+      'https://lh3.googleusercontent.com/d/12R5IRktCMOVkohWphUE06cp4vAjQqD7L',
+      'https://lh3.googleusercontent.com/d/1Wy_VBA4ElxJfd9hNo54kCU3jOOuWoKy6',
+      'https://lh3.googleusercontent.com/d/1BOSwWySa6-ANQPgVVJgJoGromQQQ2Qok',
+      'https://lh3.googleusercontent.com/d/1X7OJAFKWoc-kdn1LAmppajreeaEM6xGn',
     ],
     year: '2025',
-    genre: 'Ensamble de Danza',
     description: 'Composición coreográfica triádica que explora la resonancia armónica, el contrapunto corporal y la geometría del movimiento en trío.',
   },
   {
@@ -40,13 +35,14 @@ export const SCENIC_WORKS: ScenicWork[] = [
     title: 'AIR',
     details: 'Ensamble Interdisciplinar. 2024',
     images: [
-      'https://lh3.googleusercontent.com/d/1suiH3-nEhLDvxsuXMHKy3mkupr_0GiwA',
-      'https://lh3.googleusercontent.com/d/18uPrOYDutXegQ12cHDEyj9k8TL9D_QmM',
-      lalaPortraitArtist,
+      'https://lh3.googleusercontent.com/d/1pQt9FN1pFoxf4XRa3YuZkGdjgEAGHIvd',
       'https://lh3.googleusercontent.com/d/1BFabeARZXs8jPO91TXHyChmsS3xFPnd-',
+      'https://lh3.googleusercontent.com/d/1QZPy213sD1HKdcxVRDKp76iuCiduZLmU',
+      'https://lh3.googleusercontent.com/d/1KgSoXpmLSwzq4DzIz5r1fxaVGEjRqC8X',
+      'https://lh3.googleusercontent.com/d/1_76iTwKmXtD0_5dPw2NB4qunSlWgW4Je',
+      'https://lh3.googleusercontent.com/d/1ftJSwiXxo2bxtYJNFX1uARgNh3rooZpC',
     ],
     year: '2024',
-    genre: 'Ensamble Interdisciplinar',
     description: 'Propuesta escénica interdisciplinar donde la respiración, la suspensión aérea y las atmósferas sonoras convergen en un viaje sensorial sobre el espacio y la levedad.',
   },
   {
@@ -55,13 +51,13 @@ export const SCENIC_WORKS: ScenicWork[] = [
     title: 'Residencia de danza',
     details: 'Show Michael Jackson. 2024',
     images: [
-      lalaHeroSplit,
-      'https://lh3.googleusercontent.com/d/12SNYlboHbtPkyTnvVT9Q9uDf7Muy30N3',
-      lalaPortraitNew,
-      'https://lh3.googleusercontent.com/d/1sGsFOtpHGKkNAhZlgb3onuau3F8BYkC2',
+      'https://lh3.googleusercontent.com/d/1YDMv0WxZ8DIEzO-GlhRV_TS8t9XSB3K2',
+      'https://lh3.googleusercontent.com/d/1v3LY8SPCOFHeRgTDnrgES04Yj0wF5KLw',
+      'https://lh3.googleusercontent.com/d/1D88C5m1_Ze1CNuKDK44iyBITXXo3o-Ze',
+      'https://lh3.googleusercontent.com/d/1xjv75t-r-ENnXMkVkPKm7cbhvlT9Y8gG',
+      'https://lh3.googleusercontent.com/d/1IanQAoF2kcRJPgzB9Iem5mc-h-wIQyxS',
     ],
     year: '2024',
-    genre: 'Residencia de Danza / Show',
     description: 'Entrenamiento coreográfico intensivo y precisión rítmica de alto rendimiento, abordando la potencia escénica, el groove y la teatralidad del pop contemporáneo.',
   },
   {
@@ -70,13 +66,12 @@ export const SCENIC_WORKS: ScenicWork[] = [
     title: 'Laboratorio de Composición Coreográfica.',
     details: '2024',
     images: [
-      lalaPortraitArtist,
-      'https://lh3.googleusercontent.com/d/145PNfRBATE68M0MRT1YRtsZDRlWF7swt',
-      'https://lh3.googleusercontent.com/d/1Ds-ngyIqRD12uDPWvCriu-1gerSJBT2y',
-      b2cDanceLab,
+      'https://lh3.googleusercontent.com/d/18KJzOuk0rdPPoDT6ZsDNAAy3S6y7ORv2',
+      'https://lh3.googleusercontent.com/d/1hnMTp8tnTrsK3UQpTh5lrZqmMaTO9nH6',
+      'https://lh3.googleusercontent.com/d/1x84wk0fu96nPCAjWB3ooZvcU92GzJ58P',
+      'https://lh3.googleusercontent.com/d/1e17Ao-Q620ewaftCZPP8ktV6Iu3wGNbX',
     ],
     year: '2024',
-    genre: 'Composición Coreográfica',
     description: 'Investigación y dramaturgia del movimiento enfocada en la deconstrucción del espacio escénico, la poética de los cuerpos y la narrativa gestual contemporánea.',
   },
   {
@@ -85,13 +80,11 @@ export const SCENIC_WORKS: ScenicWork[] = [
     title: 'Las Palabras',
     details: 'Ensamble de Teatro. 2023',
     images: [
-      'https://lh3.googleusercontent.com/d/1BFabeARZXs8jPO91TXHyChmsS3xFPnd-',
-      'https://lh3.googleusercontent.com/d/18uPrOYDutXegQ12cHDEyj9k8TL9D_QmM',
-      lalaAboutPortrait,
-      'https://lh3.googleusercontent.com/d/1suiH3-nEhLDvxsuXMHKy3mkupr_0GiwA',
+      'https://lh3.googleusercontent.com/d/1v-FGUH_CSMnjXT0a5Qlao6vl3z4xMvtS',
+      'https://lh3.googleusercontent.com/d/1YlKS6y4sC-rzDP3d5GZhysKOnLOK0Oqf',
+      'https://lh3.googleusercontent.com/d/1S5o1QbFac6MHgIzE9y-nI-bHYf4DWe3E',
     ],
     year: '2023',
-    genre: 'Ensamble de Teatro',
     description: 'Dramaturgia física y teatral donde el cuerpo materializa los silencios, las tensiones no dichas y la fuerza expresiva del texto en escena.',
   },
   {
@@ -100,13 +93,13 @@ export const SCENIC_WORKS: ScenicWork[] = [
     title: 'Animosidad.',
     details: 'Ensamble de danza Urbana. 2022',
     images: [
-      'https://lh3.googleusercontent.com/d/12SNYlboHbtPkyTnvVT9Q9uDf7Muy30N3',
-      lalaHeroSplit,
-      'https://lh3.googleusercontent.com/d/145PNfRBATE68M0MRT1YRtsZDRlWF7swt',
-      'https://lh3.googleusercontent.com/d/1w5vvhecYREKsxSuFUOo-gtPk2d3kzk4_',
+      'https://lh3.googleusercontent.com/d/11uZHyr0eOYlZQ_9nG1nMDxvnJBoAeo-q',
+      'https://lh3.googleusercontent.com/d/1bKyShVUPhWy4SWH-lyMKMFGcJWjnrtXp',
+      'https://lh3.googleusercontent.com/d/1yGpJ2hqZzJq7Gk91q5Lj7XQQPTG4iHXj',
+      'https://lh3.googleusercontent.com/d/1zIw3zswB43CyUt23jHv-nIIfhOI1bgf5',
+      'https://lh3.googleusercontent.com/d/1wYEb3NL4R-16P4hOUgcNvq_VoruCg9QI',
     ],
     year: '2022',
-    genre: 'Ensamble de Danza Urbana',
     description: 'Exploración de la potencia del movimiento urbano, la sincronía colectiva y estados emocionales de alta tensión y pulsión escénica.',
   },
 ];
@@ -125,7 +118,6 @@ const ScenicWorkCard: React.FC<ScenicWorkCardProps> = ({
   onOpenLightbox,
 }) => {
   const [currentImgIndex, setCurrentImgIndex] = useState<number>(0);
-  const [isHovered, setIsHovered] = useState<boolean>(false);
 
   // Auto-advance photos every 3 seconds
   useEffect(() => {
@@ -152,8 +144,6 @@ const ScenicWorkCard: React.FC<ScenicWorkCardProps> = ({
     <div className="grid grid-cols-1 lg:grid-cols-2 w-full border-b border-white/10 bg-black min-h-[380px] sm:min-h-[460px] lg:min-h-[520px]">
       {/* Image Carousel Column */}
       <div
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
         onClick={() => onOpenLightbox(workIndex, currentImgIndex)}
         className={`relative group cursor-pointer overflow-hidden bg-stone-950 flex items-center justify-center min-h-[340px] sm:min-h-[420px] lg:min-h-full ${
           isImageLeft ? 'lg:order-1' : 'lg:order-2'
@@ -172,7 +162,7 @@ const ScenicWorkCard: React.FC<ScenicWorkCardProps> = ({
               <img
                 src={imgUrl}
                 alt={`${work.title} - Foto ${imgIdx + 1}`}
-                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 brightness-95 group-hover:brightness-105"
+                className="w-full h-full object-contain object-center transition-transform duration-700 brightness-95 group-hover:brightness-105"
                 loading="lazy"
                 referrerPolicy="no-referrer"
               />

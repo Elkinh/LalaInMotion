@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { BookingModalState } from '../types';
 import { WHATSAPP_PHONE } from '../data/portfolioData';
-import { MessageCircle, X, CheckCircle, ArrowRight, Building2, User, Send } from 'lucide-react';
+import { MessageCircle, X, Send } from 'lucide-react';
 import { trackEvent } from '../lib/analytics';
 
 interface WhatsAppModalProps {
@@ -28,7 +28,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ modalState, onClos
       category: 'booking_lead',
       metadata: {
         serviceTitle: modalState.serviceTitle,
-        category: modalState.category,
+        category: modalState.serviceCategory,
         hasName: Boolean(userName.trim()),
         hasRole: Boolean(userRoleOrCompany.trim()),
       },

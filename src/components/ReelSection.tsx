@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Play, Sparkles, Flame, Zap, Heart, ExternalLink, MessageCircle, Share2, Film } from 'lucide-react';
+import { Play, Sparkles, Zap, Heart, ExternalLink, MessageCircle, Share2, Film } from 'lucide-react';
 import { trackEvent } from '../lib/analytics';
-import portraitArtist from '../assets/images/lala_portrait_artist_1785338826056.jpg';
+
+const reelBackgroundImage = 'https://lh3.googleusercontent.com/d/1S5o1QbFac6MHgIzE9y-nI-bHYf4DWe3E';
 
 interface ReelSectionProps {
   onOpenBooking?: (serviceTitle: string, category: 'empresas' | 'personas' | 'general') => void;
@@ -33,7 +34,7 @@ export const ReelSection: React.FC<ReelSectionProps> = ({ onOpenBooking }) => {
         {/* Left Profile Portrait */}
         <div className="relative w-2/5 sm:w-1/3 md:w-5/12 h-full overflow-hidden">
           <img
-            src={portraitArtist}
+            src={reelBackgroundImage}
             alt="Laura Valentina Hernández García - Perfil Escénico Izquierdo"
             className="w-full h-full object-cover object-center scale-105 brightness-95 contrast-120 filter"
             referrerPolicy="no-referrer"
@@ -48,7 +49,7 @@ export const ReelSection: React.FC<ReelSectionProps> = ({ onOpenBooking }) => {
         {/* Right Mirrored Profile Portrait */}
         <div className="relative w-2/5 sm:w-1/3 md:w-5/12 h-full overflow-hidden">
           <img
-            src={portraitArtist}
+            src={reelBackgroundImage}
             alt="Laura Valentina Hernández García - Perfil Escénico Derecho Reflejado"
             className="w-full h-full object-cover object-center scale-105 scale-x-[-1] brightness-95 contrast-120 filter"
             referrerPolicy="no-referrer"

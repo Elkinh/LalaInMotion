@@ -1,4 +1,3 @@
-export type ActiveFunnel = 'all' | 'empresas' | 'personas';
 export type ActiveView = 'selector' | 'empresas' | 'personas' | 'acerca' | 'artistico' | 'filosofia' | 'book' | 'en-escena' | 'reel';
 
 export interface ServiceCardB2B {
@@ -12,8 +11,6 @@ export interface ServiceCardB2B {
   impactMetric: string;
   iconName: string;
   bgGradient: string;
-  recommendedFor: string;
-  ctaText: string;
   technicalDetails: {
     duration: string;
     modality: string;
@@ -30,12 +27,8 @@ export interface ServiceCardB2C {
   description: string;
   highlights: string[];
   imageUrl: string;
-  scheduleBadge: string;
-  ctaText: string;
   classDetails: {
     level: string;
-    modality: string;
-    duration: string;
     location: string;
     objectives: string[];
   };
@@ -44,7 +37,6 @@ export interface ServiceCardB2C {
 export interface AcademicCredential {
   title: string;
   institution: string;
-  type: string;
   description: string;
   skills: string[];
   year: string;
@@ -58,7 +50,6 @@ export interface Testimonial {
   role: string;
   companyOrContext: string;
   category: 'empresas' | 'personas';
-  avatarUrl?: string;
 }
 
 export interface BookingModalState {

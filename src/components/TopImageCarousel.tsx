@@ -4,31 +4,52 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 export interface CarouselSlide {
   url: string;
   alt: string;
+  objectPosition?: string;
 }
 
 export const CAROUSEL_IMAGES: CarouselSlide[] = [
   {
-    url: 'https://lh3.googleusercontent.com/d/18uPrOYDutXegQ12cHDEyj9k8TL9D_QmM',
+    url: 'https://lh3.googleusercontent.com/d/19rF8h2eb6f8B-8ANSfyWvmzoX9_CLrQr',
     alt: 'Lala in Motion - Dinámicas escénicas y movimiento en equipo',
   },
   {
-    url: 'https://lh3.googleusercontent.com/d/1w5vvhecYREKsxSuFUOo-gtPk2d3kzk4_',
+    url: 'https://lh3.googleusercontent.com/d/1e68ugJzXmidoNed1lAsYiDduHwy0dylg',
     alt: 'Lala in Motion - Bienestar y expresión corporal',
   },
   {
-    url: 'https://lh3.googleusercontent.com/d/12SNYlboHbtPkyTnvVT9Q9uDf7Muy30N3',
+    url: 'https://lh3.googleusercontent.com/d/1v-FGUH_CSMnjXT0a5Qlao6vl3z4xMvtS',
     alt: 'Lala in Motion - Creación escénica y performance',
   },
   {
-    url: 'https://lh3.googleusercontent.com/d/1suiH3-nEhLDvxsuXMHKy3mkupr_0GiwA',
+    url: 'https://lh3.googleusercontent.com/d/1BFabeARZXs8jPO91TXHyChmsS3xFPnd-',
+    alt: 'Lala in Motion - Pedagogía lúdica en SST',
+    objectPosition: 'center top',
+  },
+];
+
+export const B2B_CAROUSEL_IMAGES: CarouselSlide[] = [
+  {
+    url: 'https://lh3.googleusercontent.com/d/1sGsFOtpHGKkNAhZlgb3onuau3F8BYkC2',
+    alt: 'Lala in Motion - Dinámicas escénicas y movimiento en equipo',
+  },
+  {
+    url: 'https://lh3.googleusercontent.com/d/18uPrOYDutXegQ12cHDEyj9k8TL9D_QmM',
+    alt: 'Lala in Motion - Creación escénica y performance',
+  },
+  {
+    url: 'https://lh3.googleusercontent.com/d/1Ils6PsmeFcpqTYoCT-aO3ofJYrO4veLy',
+    alt: 'Lala in Motion - Bienestar y expresión corporal',
+  },
+  {
+    url: 'https://lh3.googleusercontent.com/d/1e1O-aAVamBbj9T9f_MqDE4Nper8hju_z',
     alt: 'Lala in Motion - Pedagogía lúdica en SST',
   },
   {
-    url: 'https://lh3.googleusercontent.com/d/1BFabeARZXs8jPO91TXHyChmsS3xFPnd-',
+    url: 'https://lh3.googleusercontent.com/d/17nN3BJkIVDxC1wSGBStAvv7k2O-eC5w-',
     alt: 'Lala in Motion - Clases regulares de yoga y danza',
   },
   {
-    url: 'https://lh3.googleusercontent.com/d/1Ds-ngyIqRD12uDPWvCriu-1gerSJBT2y',
+    url: 'https://lh3.googleusercontent.com/d/1Lv4_jfItrFLriR6AoSa6hLo3wXUKwfbI',
     alt: 'Lala in Motion - Impacto humano y bienestar corporativo',
   },
 ];
@@ -36,24 +57,26 @@ export const CAROUSEL_IMAGES: CarouselSlide[] = [
 interface TopImageCarouselProps {
   variant?: 'light' | 'dark';
   className?: string;
+  images?: CarouselSlide[];
 }
 
 export const TopImageCarousel: React.FC<TopImageCarouselProps> = ({
   variant = 'light',
   className = '',
+  images = CAROUSEL_IMAGES,
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
   const nextSlide = useCallback(() => {
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % CAROUSEL_IMAGES.length);
-  }, []);
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
+  }, [images.length]);
 
   const prevSlide = useCallback(() => {
     setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? CAROUSEL_IMAGES.length - 1 : prevIndex - 1
+      prevIndex === 0 ? images.length - 1 : prevIndex - 1
     );
-  }, []);
+  }, [images.length]);
 
   const goToSlide = (index: number) => {
     setCurrentIndex(index);
@@ -72,7 +95,7 @@ export const TopImageCarousel: React.FC<TopImageCarouselProps> = ({
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-3xl shadow-xl transition-all duration-300 ${
+      className={`relative w-full overflow-hidden rounded-2xl shadow-lg transition-all duration-300 ${
         isDark
           ? 'bg-[#0A1C22] border border-[#1A4B54]'
           : 'bg-white border border-[#2E7D68]/20'
@@ -81,9 +104,9 @@ export const TopImageCarousel: React.FC<TopImageCarouselProps> = ({
       onMouseLeave={() => setIsPaused(false)}
     >
       {/* Aspect Ratio Container for Responsive Height */}
-      <div className="relative w-full h-[320px] sm:h-[440px] md:h-[540px] lg:h-[620px] xl:h-[680px] overflow-hidden bg-stone-900">
+      <div className="relative w-full h-[280px] sm:h-[380px] md:h-[460px] lg:h-[540px] xl:h-[600px] overflow-hidden bg-stone-900">
         {/* Render all slides stacked with absolute positioning and fade transition without zoom */}
-        {CAROUSEL_IMAGES.map((slide, index) => {
+        {images.map((slide, index) => {
           const isActive = index === currentIndex;
           return (
             <div
@@ -96,6 +119,7 @@ export const TopImageCarousel: React.FC<TopImageCarouselProps> = ({
                 src={slide.url}
                 alt={slide.alt}
                 className="w-full h-full object-cover object-center"
+                style={{ objectPosition: slide.objectPosition ?? 'center' }}
                 referrerPolicy="no-referrer"
               />
             </div>
@@ -121,7 +145,7 @@ export const TopImageCarousel: React.FC<TopImageCarouselProps> = ({
 
         {/* Bottom Pagination Dots / Indicators */}
         <div className="absolute bottom-4 sm:bottom-6 right-4 sm:right-8 z-30 flex items-center gap-1.5 sm:gap-2 bg-black/45 backdrop-blur-md px-3.5 py-2 rounded-full border border-white/20 shadow-md">
-          {CAROUSEL_IMAGES.map((_, index) => (
+          {images.map((_, index) => (
             <button
               key={index}
               onClick={() => goToSlide(index)}

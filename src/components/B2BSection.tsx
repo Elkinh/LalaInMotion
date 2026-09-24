@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { B2B_SERVICES } from '../data/portfolioData';
 import { ServiceCardB2B } from '../types';
-import { TopImageCarousel } from './TopImageCarousel';
+import { B2B_CAROUSEL_IMAGES, TopImageCarousel } from './TopImageCarousel';
 import {
   Building2,
   Theater,
@@ -14,7 +14,6 @@ import {
   Clock,
   Briefcase,
   Calculator,
-  MessageCircle,
 } from 'lucide-react';
 import { trackEvent } from '../lib/analytics';
 
@@ -74,7 +73,7 @@ export const B2BSection: React.FC<B2BSectionProps> = ({ onOpenBooking }) => {
 
         {/* Top Hero Crossfading Image Carousel */}
         <div className="mb-14">
-          <TopImageCarousel variant="light" />
+          <TopImageCarousel variant="light" images={B2B_CAROUSEL_IMAGES} />
         </div>
 
         {/* Section Header */}
