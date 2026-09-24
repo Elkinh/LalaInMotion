@@ -80,17 +80,8 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
         </div>
 
-        {/* Navigation Links (Desktop: Portafolio, Book, Proyectos [Dropdown], Perfil Artístico [Dropdown], Sobre Mí) */}
+        {/* Navigation Links (Desktop: Book, Proyectos [Dropdown], Perfil Artístico [Dropdown], Sobre Mí) */}
         <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-stone-200">
-          <button
-            onClick={() => handleNav('portafolio')}
-            className={`hover:text-[#8ACBE3] transition-colors ${
-              activeView === 'portafolio' ? 'text-[#8ACBE3] font-bold border-b-2 border-[#8ACBE3] pb-0.5' : ''
-            }`}
-          >
-            Portafolio
-          </button>
-
           <button
             onClick={() => handleNav('book')}
             className={`hover:text-[#8ACBE3] transition-colors ${
@@ -240,15 +231,6 @@ export const Header: React.FC<HeaderProps> = ({
       {mobileMenuOpen && (
         <div className="md:hidden bg-[#0F2A33] border-b border-[#163E48] px-6 py-6 space-y-4 animate-in slide-in-from-top duration-200">
           <div className="flex flex-col gap-3 text-stone-200 font-medium">
-            <button
-              onClick={() => handleNav('portafolio')}
-              className={`text-left py-2 hover:text-[#8ACBE3] border-b border-white/10 ${
-                activeView === 'portafolio' ? 'text-[#8ACBE3] font-bold' : ''
-              }`}
-            >
-              Portafolio
-            </button>
-
             <button
               onClick={() => handleNav('book')}
               className={`text-left py-2 hover:text-[#8ACBE3] border-b border-white/10 ${

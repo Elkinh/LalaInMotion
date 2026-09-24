@@ -18,7 +18,7 @@ export interface BookPhoto {
 export const BOOK_PHOTOS: BookPhoto[] = [
   {
     id: 'book-1',
-    url: 'https://lh3.googleusercontent.com/d/1LbdTJbdn_K1Dve5FNh4BBmM-jBcX86Bx',
+    url: 'https://lh3.googleusercontent.com/d/18uPrOYDutXegQ12cHDEyj9k8TL9D_QmM',
     category: 'artistico',
   },
   {

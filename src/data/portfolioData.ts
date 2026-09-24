@@ -1,10 +1,8 @@
 import {
   ServiceCardB2B,
   ServiceCardB2C,
-  ReelItem,
   AcademicCredential,
   Testimonial,
-  ClassScheduleItem,
 } from '../types';
 
 import heroSplitImg from '../assets/images/lala_hero_split_1785338811390.jpg';
@@ -207,57 +205,6 @@ export const B2C_SERVICES: ServiceCardB2C[] = [
   },
 ];
 
-export const PORTFOLIO_REELS: ReelItem[] = [
-  {
-    id: 'reel-sst',
-    title: 'Carrete Corporativo (SST)',
-    category: 'b2b',
-    typeLabel: 'Casos Corporativos & Teatro SST',
-    duration: '2:15 min',
-    thumbnailUrl: ASSETS.b2bSst,
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-group-of-people-working-out-in-a-gym-42868-large.mp4',
-    description:
-      'Compilado de intervenciones teatrales itinerantes y pausas activas somáticas en empresas del sector financiero, tecnológico e industrial.',
-    keyHighlights: [
-      'Sketches dramáticos sobre postura frente a pantallas',
-      'Dinámicas de risoterapia e integración en plantas industriales',
-      'Testimonios de directores de talento humano',
-    ],
-  },
-  {
-    id: 'reel-escenico',
-    title: 'Reel Escénico y Danza',
-    category: 'escena',
-    typeLabel: 'Obras & Dirección de Movimiento',
-    duration: '3:05 min',
-    thumbnailUrl: ASSETS.b2cDanceLab,
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-female-dancer-performing-a-routine-on-stage-41525-large.mp4',
-    description:
-      'Extractos de obras de danza contemporánea, duetos, solos de formato íntimo y festivales universitarios y profesionales.',
-    keyHighlights: [
-      'Solo de danza contemporánea galardonado',
-      'Dirección de ensamble de 14 bailarines',
-      'Exploración de piso y luz tenue en foro teatral',
-    ],
-  },
-  {
-    id: 'reel-yoga',
-    title: 'Cápsula de Yoga',
-    category: 'b2c',
-    typeLabel: 'Movimiento Somático & Pranayama',
-    duration: '1:45 min',
-    thumbnailUrl: ASSETS.b2cYoga,
-    videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-woman-doing-yoga-stretches-on-a-mat-41589-large.mp4',
-    description:
-      'Muestra de sesiones guiadas de yoga somático, alineación postural y técnicas de respiración consciente en espacios naturales y estudios.',
-    keyHighlights: [
-      'Guiado de Vinyasa en ritmo pausado',
-      'Micro-ajustes posturales en estudiantes',
-      'Espacio de meditación sonora con cuencos',
-    ],
-  },
-];
-
 export const ACADEMIC_CREDENTIALS: AcademicCredential[] = [
   {
     title: 'Maestra en Artes Escénicas',
@@ -345,45 +292,6 @@ export const TESTIMONIALS: Testimonial[] = [
     role: 'Arquitecta & Practicante Regular',
     companyOrContext: 'Clases Presenciales & Online',
     category: 'personas',
-  },
-];
-
-export const CLASS_SCHEDULES: ClassScheduleItem[] = [
-  {
-    id: 'sch-1',
-    className: 'Yoga y Movimiento Consciente',
-    day: 'Martes',
-    time: '7:00 AM - 8:15 AM',
-    mode: 'Presencial',
-    spotsAvailable: 4,
-    location: 'Estudio Chapinero Sede Norte',
-  },
-  {
-    id: 'sch-2',
-    className: 'Yoga y Movimiento Consciente',
-    day: 'Jueves',
-    time: '6:30 PM - 7:45 PM',
-    mode: 'Híbrido',
-    spotsAvailable: 6,
-    location: 'Estudio Chapinero & Zoom en vivo',
-  },
-  {
-    id: 'sch-3',
-    className: 'Laboratorio de Danza (Urbano & Contemporáneo)',
-    day: 'Sábados',
-    time: '10:00 AM - 12:00 PM',
-    mode: 'Presencial',
-    spotsAvailable: 3,
-    location: 'Estudio Central de Danza',
-  },
-  {
-    id: 'sch-4',
-    className: 'Coaching Escénico 1 a 1',
-    day: 'Lunes a Viernes',
-    time: 'Horario a convenir',
-    mode: 'Presencial',
-    spotsAvailable: 2,
-    location: 'Sede Privada / Modalidad Online',
   },
 ];
 

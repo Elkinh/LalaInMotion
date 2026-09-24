@@ -8,7 +8,7 @@ export interface CarouselSlide {
 
 export const CAROUSEL_IMAGES: CarouselSlide[] = [
   {
-    url: 'https://lh3.googleusercontent.com/d/1LbdTJbdn_K1Dve5FNh4BBmM-jBcX86Bx',
+    url: 'https://lh3.googleusercontent.com/d/18uPrOYDutXegQ12cHDEyj9k8TL9D_QmM',
     alt: 'Lala in Motion - Dinámicas escénicas y movimiento en equipo',
   },
   {

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { B2B_SERVICES } from '../data/portfolioData';
 import { ServiceCardB2B } from '../types';
-import { CommentsSection } from './CommentsSection';
 import { TopImageCarousel } from './TopImageCarousel';
 import {
   Building2,
@@ -271,9 +270,6 @@ export const B2BSection: React.FC<B2BSectionProps> = ({ onOpenBooking }) => {
             </button>
           </div>
         </div>
-
-        {/* Realtime Database Comments Section */}
-        <CommentsSection section="empresas" />
       </div>
 
       {/* Technical Detail Modal */}

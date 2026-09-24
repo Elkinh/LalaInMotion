@@ -143,13 +143,6 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
         {/* Desktop Page Selector Menu (matching Header.tsx styling) */}
         <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-stone-200">
           <button
-            onClick={() => handleSelect('portafolio', 'Menú Portafolio')}
-            className="hover:text-[#8ACBE3] transition-colors"
-          >
-            Portafolio
-          </button>
-
-          <button
             onClick={() => handleSelect('book', 'Menú Book')}
             className="hover:text-[#8ACBE3] transition-colors"
           >
@@ -245,13 +238,6 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
         {mobileMenuOpen && (
           <div className="absolute top-16 left-0 right-0 z-30 bg-[#0F2A33]/95 border border-[#163E48] rounded-2xl px-6 py-5 space-y-3 animate-in slide-in-from-top duration-200 shadow-2xl md:hidden">
             <div className="flex flex-col gap-3 text-stone-200 font-medium text-sm">
-              <button
-                onClick={() => handleSelect('portafolio', 'Menú Móvil Portafolio')}
-                className="text-left py-2 hover:text-[#8ACBE3] border-b border-white/10"
-              >
-                Portafolio
-              </button>
-
               <button
                 onClick={() => handleSelect('book', 'Menú Móvil Book')}
                 className="text-left py-2 hover:text-[#8ACBE3] border-b border-white/10"

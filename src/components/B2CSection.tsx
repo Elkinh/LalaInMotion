@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { B2C_SERVICES } from '../data/portfolioData';
 import { ServiceCardB2C } from '../types';
 import { TestimonialsSection } from './TestimonialsSection';
-import { CommentsSection } from './CommentsSection';
 import { TopImageCarousel } from './TopImageCarousel';
 import {
   User,
@@ -137,9 +136,6 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
         <div className="mt-8">
           <TestimonialsSection category="personas" variant="light" />
         </div>
-
-        {/* Realtime Database Comments Section */}
-        <CommentsSection section="personas" />
       </div>
 
       {/* Class Details Modal */}

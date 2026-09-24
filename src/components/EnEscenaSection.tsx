@@ -41,7 +41,7 @@ export const SCENIC_WORKS: ScenicWork[] = [
     details: 'Ensamble Interdisciplinar. 2024',
     images: [
       'https://lh3.googleusercontent.com/d/1suiH3-nEhLDvxsuXMHKy3mkupr_0GiwA',
-      'https://lh3.googleusercontent.com/d/1LbdTJbdn_K1Dve5FNh4BBmM-jBcX86Bx',
+      'https://lh3.googleusercontent.com/d/18uPrOYDutXegQ12cHDEyj9k8TL9D_QmM',
       lalaPortraitArtist,
       'https://lh3.googleusercontent.com/d/1BFabeARZXs8jPO91TXHyChmsS3xFPnd-',
     ],
@@ -86,7 +86,7 @@ export const SCENIC_WORKS: ScenicWork[] = [
     details: 'Ensamble de Teatro. 2023',
     images: [
       'https://lh3.googleusercontent.com/d/1BFabeARZXs8jPO91TXHyChmsS3xFPnd-',
-      'https://lh3.googleusercontent.com/d/1LbdTJbdn_K1Dve5FNh4BBmM-jBcX86Bx',
+      'https://lh3.googleusercontent.com/d/18uPrOYDutXegQ12cHDEyj9k8TL9D_QmM',
       lalaAboutPortrait,
       'https://lh3.googleusercontent.com/d/1suiH3-nEhLDvxsuXMHKy3mkupr_0GiwA',
     ],

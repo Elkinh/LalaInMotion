@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
-import { ActiveView, BookingModalState, VideoModalState, ReelItem } from './types';
+import { ActiveView, BookingModalState } from './types';
 import { LandingSelector } from './components/LandingSelector';
 import { Header } from './components/Header';
 import { B2BSection } from './components/B2BSection';
 import { B2CSection } from './components/B2CSection';
-import { PortfolioReels } from './components/PortfolioReels';
 import { AboutCredentials } from './components/AboutCredentials';
 import { ArtistProfile } from './components/ArtistProfile';
 import { FilosofiaMovimiento } from './components/FilosofiaMovimiento';
@@ -13,7 +12,6 @@ import { EnEscenaSection } from './components/EnEscenaSection';
 import { ReelSection } from './components/ReelSection';
 import { Footer } from './components/Footer';
 import { WhatsAppModal } from './components/WhatsAppModal';
-import { VideoModal } from './components/VideoModal';
 
 export default function App() {
   const [activeView, setActiveView] = useState<ActiveView>('selector');
@@ -23,11 +21,6 @@ export default function App() {
     serviceTitle: '',
     serviceCategory: 'general',
     prefilledMessage: '',
-  });
-
-  const [videoModal, setVideoModal] = useState<VideoModalState>({
-    isOpen: false,
-    reel: null,
   });
 
   const handleOpenBooking = (
@@ -48,13 +41,6 @@ export default function App() {
       serviceTitle,
       serviceCategory: category,
       prefilledMessage,
-    });
-  };
-
-  const handleOpenVideo = (reel: ReelItem) => {
-    setVideoModal({
-      isOpen: true,
-      reel,
     });
   };
 
@@ -109,10 +95,6 @@ export default function App() {
               </>
             )}
 
-            {activeView === 'portafolio' && (
-              <PortfolioReels onOpenVideo={handleOpenVideo} />
-            )}
-
             {activeView === 'filosofia' && (
               <FilosofiaMovimiento />
             )}
@@ -146,13 +128,6 @@ export default function App() {
       <WhatsAppModal
         modalState={bookingModal}
         onClose={() => setBookingModal((prev) => ({ ...prev, isOpen: false }))}
-      />
-
-      {/* Reel Video Player Modal */}
-      <VideoModal
-        modalState={videoModal}
-        onClose={() => setVideoModal({ isOpen: false, reel: null })}
-        onOpenBooking={handleOpenBooking}
       />
     </div>
   );

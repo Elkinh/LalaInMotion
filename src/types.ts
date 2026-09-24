@@ -1,5 +1,5 @@
 export type ActiveFunnel = 'all' | 'empresas' | 'personas';
-export type ActiveView = 'selector' | 'empresas' | 'personas' | 'portafolio' | 'acerca' | 'artistico' | 'filosofia' | 'book' | 'en-escena' | 'reel';
+export type ActiveView = 'selector' | 'empresas' | 'personas' | 'acerca' | 'artistico' | 'filosofia' | 'book' | 'en-escena' | 'reel';
 
 export interface ServiceCardB2B {
   id: string;
@@ -41,18 +41,6 @@ export interface ServiceCardB2C {
   };
 }
 
-export interface ReelItem {
-  id: string;
-  title: string;
-  category: 'b2b' | 'b2c' | 'escena';
-  typeLabel: string;
-  duration: string;
-  thumbnailUrl: string;
-  videoUrl: string; // HTML5 preview or embedded sample
-  description: string;
-  keyHighlights: string[];
-}
-
 export interface AcademicCredential {
   title: string;
   institution: string;
@@ -73,16 +61,6 @@ export interface Testimonial {
   avatarUrl?: string;
 }
 
-export interface ClassScheduleItem {
-  id: string;
-  className: string;
-  day: string;
-  time: string;
-  mode: 'Presencial' | 'Online' | 'Híbrido';
-  spotsAvailable: number;
-  location: string;
-}
-
 export interface BookingModalState {
   isOpen: boolean;
   serviceTitle: string;
@@ -90,17 +68,3 @@ export interface BookingModalState {
   prefilledMessage: string;
 }
 
-export interface VideoModalState {
-  isOpen: boolean;
-  reel: ReelItem | null;
-}
-
-export interface CommentItem {
-  id: string;
-  section: 'empresas' | 'personas';
-  authorName: string;
-  authorRole?: string;
-  comment: string;
-  rating?: number;
-  createdAt: any;
-}
