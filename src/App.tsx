@@ -29,9 +29,9 @@ export default function App() {
   ) => {
     let prefilledMessage = '';
     if (category === 'empresas') {
-      prefilledMessage = `Hola Lala, estoy interesado(a) en la propuesta para Empresas: "${serviceTitle}". Quisiera agendar una asesoría de exploración.`;
+      prefilledMessage = `Hola Lala, quisiera recibir más información sobre la ruta de Empresas. Estoy interesado(a) en "${serviceTitle}" y me gustaría conocer opciones, disponibilidad y asesoría para avanzar.`;
     } else if (category === 'personas') {
-      prefilledMessage = `Hola Lala, estoy interesado(a) en las clases y programas para Personas: "${serviceTitle}". Quisiera consultar horarios y cupos disponibles.`;
+      prefilledMessage = `Hola Lala, quisiera recibir más información sobre la ruta de Personas. Estoy interesado(a) en "${serviceTitle}" y me gustaría conocer horarios, cupos y recomendaciones para participar.`;
     } else {
       prefilledMessage = `Hola Lala, ${serviceTitle}. Quisiera comunicarme directamente contigo.`;
     }

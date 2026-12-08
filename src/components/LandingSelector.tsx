@@ -13,6 +13,7 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [proyectosDropdownOpen, setProyectosDropdownOpen] = useState(false);
   const [artistDropdownOpen, setArtistDropdownOpen] = useState(false);
+  const [rutasDropdownOpen, setRutasDropdownOpen] = useState(false);
   const [useIframeFallback, setUseIframeFallback] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [iframeKey, setIframeKey] = useState(0);
@@ -86,6 +87,7 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
     setMobileMenuOpen(false);
     setProyectosDropdownOpen(false);
     setArtistDropdownOpen(false);
+    setRutasDropdownOpen(false);
     onSelectView(view);
   };
 
@@ -156,6 +158,37 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
 
         {/* Desktop Page Selector Menu (matching Header.tsx styling) */}
         <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-stone-200">
+          <div
+            className="relative py-2"
+            onMouseEnter={() => setRutasDropdownOpen(true)}
+            onMouseLeave={() => setRutasDropdownOpen(false)}
+          >
+            <button
+              onClick={() => setRutasDropdownOpen(!rutasDropdownOpen)}
+              className="flex items-center gap-1.5 hover:text-[#8ACBE3] transition-colors"
+            >
+              <span>Rutas</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${rutasDropdownOpen ? 'rotate-180 text-[#8ACBE3]' : 'text-stone-400'}`} />
+            </button>
+
+            {rutasDropdownOpen && (
+              <div className="absolute top-full left-0 w-48 bg-[#0F2A33] border border-[#163E48] rounded-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                <button
+                  onClick={() => handleSelect('empresas', 'Menú Empresas')}
+                  className="w-full text-left px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-stone-200 hover:text-white hover:bg-white/10 transition-colors"
+                >
+                  Empresas
+                </button>
+                <button
+                  onClick={() => handleSelect('personas', 'Menú Personas')}
+                  className="w-full text-left px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-stone-200 hover:text-white hover:bg-white/10 transition-colors"
+                >
+                  Personas
+                </button>
+              </div>
+            )}
+          </div>
+
           <button
             onClick={() => handleSelect('book', 'Menú Book')}
             className="hover:text-[#8ACBE3] transition-colors"
@@ -252,6 +285,27 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
         {mobileMenuOpen && (
           <div className="absolute top-16 left-0 right-0 z-30 bg-[#0F2A33]/95 border border-[#163E48] rounded-2xl px-6 py-5 space-y-3 animate-in slide-in-from-top duration-200 shadow-2xl md:hidden">
             <div className="flex flex-col gap-3 text-stone-200 font-medium text-sm">
+              <div className="border-b border-white/10 pb-3 pt-1 space-y-2">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#8ACBE3] flex items-center gap-1.5">
+                  <span>Rutas</span>
+                  <ChevronDown className="w-3.5 h-3.5 text-[#8ACBE3]" />
+                </div>
+                <div className="pl-3 flex flex-col gap-2 pt-1">
+                  <button
+                    onClick={() => handleSelect('empresas', 'Menú Móvil Empresas')}
+                    className="text-left py-1 text-sm text-stone-300 hover:text-[#8ACBE3]"
+                  >
+                    Empresas
+                  </button>
+                  <button
+                    onClick={() => handleSelect('personas', 'Menú Móvil Personas')}
+                    className="text-left py-1 text-sm text-stone-300 hover:text-[#8ACBE3]"
+                  >
+                    Personas
+                  </button>
+                </div>
+              </div>
+
               <button
                 onClick={() => handleSelect('book', 'Menú Móvil Book')}
                 className="text-left py-2 hover:text-[#8ACBE3] border-b border-white/10"
@@ -332,7 +386,7 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
       {/* Center Selector Hero */}
       <main className="relative z-10 my-auto w-full max-w-6xl mx-auto text-center py-8 sm:py-12">
         <span className="inline-block px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#8ACBE3] text-xs font-bold uppercase tracking-[0.25em] mb-6 backdrop-blur-md">
-          Bienvenido / Welcome
+          Bienvenido / welcome
         </span>
 
         <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none mb-6 text-white drop-shadow-sm">
@@ -356,7 +410,7 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
                 <Building2 className="w-6 h-6" />
               </div>
               <span className="text-xs font-bold uppercase tracking-widest text-[#76CBB0] block mb-2">
-                Ruta Corporativa
+                Ruta corporativa
               </span>
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white mb-3">
                 Empresas
@@ -368,7 +422,7 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
 
             {/* Action Bar */}
             <div className="pt-6 mt-6 border-t border-white/10 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#76CBB0] group-hover:text-white transition-colors">
-              <span>Ingresar como Empresa</span>
+              <span>Ingresar como empresa</span>
               <div className="w-8 h-8 rounded-full bg-[#76CBB0] text-[#0F2A33] flex items-center justify-center group-hover:translate-x-1.5 transition-transform shadow-md">
                 <ArrowRight className="w-4 h-4" />
               </div>
@@ -386,7 +440,7 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
                 <User className="w-6 h-6" />
               </div>
               <span className="text-xs font-bold uppercase tracking-widest text-[#8ACBE3] block mb-2">
-                Ruta Individual
+                Ruta individual
               </span>
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white mb-3">
                 Personas
@@ -398,7 +452,7 @@ export const LandingSelector: React.FC<LandingSelectorProps> = ({ onSelectView }
 
             {/* Action Bar */}
             <div className="pt-6 mt-6 border-t border-white/10 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#8ACBE3] group-hover:text-white transition-colors">
-              <span>Ingresar como Persona</span>
+              <span>Ingresar como persona</span>
               <div className="w-8 h-8 rounded-full bg-[#8ACBE3] text-[#0F2A33] flex items-center justify-center group-hover:translate-x-1.5 transition-transform shadow-md">
                 <ArrowRight className="w-4 h-4" />
               </div>

@@ -23,14 +23,14 @@ export const ArtistProfile: React.FC = () => {
         {/* Top Header Badge */}
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#8ACBE3] bg-black/20 px-4 py-2 rounded-full border border-white/10 w-fit mb-6 sm:mb-8 shadow-lg">
           <Sparkles className="w-3.5 h-3.5 text-[#76CBB0]" />
-          <span>Perfil Artístico • Artist Statement</span>
+          <span>Perfil artístico • artist statement</span>
         </div>
 
         <div className="max-w-3xl lg:max-w-xl xl:max-w-2xl space-y-6 sm:space-y-7">
           
           {/* Main Title */}
           <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight tracking-tight drop-shadow-lg">
-            Soy Laura Valentina Hernández García, Artista Escénica, o, mejor dicho, Artista en Esencia.
+            Soy Laura Valentina Hernández García, artista escénica, o, mejor dicho, artista en esencia.
           </h1>
 
           {/* Main Text Content with high transparency and no blur */}

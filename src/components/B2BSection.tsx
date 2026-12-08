@@ -4,9 +4,6 @@ import { ServiceCardB2B } from '../types';
 import { B2B_CAROUSEL_IMAGES, TopImageCarousel } from './TopImageCarousel';
 import {
   Building2,
-  Theater,
-  HeartPulse,
-  Sparkles,
   CheckCircle,
   ArrowRight,
   ShieldAlert,
@@ -28,19 +25,6 @@ export const B2BSection: React.FC<B2BSectionProps> = ({ onOpenBooking }) => {
   const [teamSize, setTeamSize] = useState<'10-30' | '31-100' | '101-300' | '300+'>('31-100');
   const [selectedServiceType, setSelectedServiceType] = useState<string>('sst-sketches');
   const [sessionFrequency, setSessionFrequency] = useState<'Puntual' | 'Mensual' | 'Trimestral'>('Puntual');
-
-  const getIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'Theater':
-        return <Theater className="w-7 h-7 text-[#2E7D68]" />;
-      case 'HeartPulse':
-        return <HeartPulse className="w-7 h-7 text-[#2E7D68]" />;
-      case 'Sparkles':
-        return <Sparkles className="w-7 h-7 text-[#2E7D68]" />;
-      default:
-        return <Building2 className="w-7 h-7 text-[#2E7D68]" />;
-    }
-  };
 
   const handleEstimateProposal = () => {
     const serviceObj = B2B_SERVICES.find((s) => s.id === selectedServiceType);
@@ -67,7 +51,7 @@ export const B2BSection: React.FC<B2BSectionProps> = ({ onOpenBooking }) => {
         <div className="mb-6">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2E7D68]/15 text-[#1F5A4B] font-bold text-xs uppercase tracking-widest border border-[#2E7D68]/30 shadow-sm">
             <Building2 className="w-4 h-4" />
-            <span>Soluciones Corporativas</span>
+            <span>Soluciones corporativas</span>
           </div>
         </div>
 
@@ -107,9 +91,6 @@ export const B2BSection: React.FC<B2BSectionProps> = ({ onOpenBooking }) => {
                       referrerPolicy="no-referrer"
                     />
 
-                    <div className="absolute bottom-3 right-3 p-2.5 rounded-xl bg-white/95 backdrop-blur-md text-[#2E7D68] shadow-md border border-white/40">
-                      {getIcon(card.iconName)}
-                    </div>
                   </div>
                 )}
 
@@ -181,7 +162,7 @@ export const B2BSection: React.FC<B2BSectionProps> = ({ onOpenBooking }) => {
             </div>
             <div>
               <h3 className="font-display text-xl font-bold text-[#17282F]">
-                Cotizador Exprés de Propuestas Corporativas
+                Cotizador exprés de propuestas corporativas
               </h3>
               <p className="text-xs text-stone-500">
                 Selecciona tus requerimientos y genera el borrador para enviar directamente a WhatsApp
@@ -316,7 +297,7 @@ export const B2BSection: React.FC<B2BSectionProps> = ({ onOpenBooking }) => {
 
               <div className="pt-6">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">
-                  Parámetros de Ejecución:
+                  Parámetros de ejecución:
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
                   <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
@@ -345,7 +326,7 @@ export const B2BSection: React.FC<B2BSectionProps> = ({ onOpenBooking }) => {
 
               <div className="pt-6">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-stone-700 mb-3">
-                  Entregables Incluidos en la Propuesta:
+                  Entregables incluidos en la propuesta:
                 </h4>
                 <ul className="space-y-2.5">
                   {selectedCard.technicalDetails.deliverables.map((item, i) => (

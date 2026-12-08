@@ -15,7 +15,7 @@ export const AboutCredentials: React.FC = () => {
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2E7D68]/15 text-[#1F5A4B] font-bold text-xs uppercase tracking-widest mb-4 border border-[#2E7D68]/30">
               <GraduationCap className="w-4 h-4" />
-              <span>Perfil Profesional & Trayectoria</span>
+              <span>Perfil profesional & trayectoria</span>
             </div>
 
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#17282F] mb-6 leading-tight">
@@ -108,7 +108,7 @@ export const AboutCredentials: React.FC = () => {
             <div className="p-6 rounded-2xl bg-[#0F2A33] text-white border border-[#163E48]">
               <div className="flex items-center gap-2 text-[#8ACBE3] text-xs font-bold uppercase tracking-wider mb-2">
                 <BookOpen className="w-4 h-4" />
-                <span>Filosofía de Trabajo</span>
+                <span>Filosofía de trabajo</span>
               </div>
               <blockquote className="text-xs sm:text-sm italic font-serif leading-relaxed text-stone-200">
                 "El movimiento no es solo estética; es la herramienta más potente para autorregular el

@@ -16,7 +16,7 @@ export const SCENIC_WORKS: ScenicWork[] = [
   {
     id: 'trimodias',
     credit: 'Ana María Benavides.',
-    title: 'Trimodias',
+    title: 'TRIMODIAS',
     details: 'Ensamble de Danza. 2025',
     images: [
       'https://lh3.googleusercontent.com/d/19VdHC5cB0GjSucM0j5_encinBrQjUEKv',
@@ -27,7 +27,7 @@ export const SCENIC_WORKS: ScenicWork[] = [
       'https://lh3.googleusercontent.com/d/1X7OJAFKWoc-kdn1LAmppajreeaEM6xGn',
     ],
     year: '2025',
-    description: 'Composición coreográfica triádica que explora la resonancia armónica, el contrapunto corporal y la geometría del movimiento en trío.',
+    description: 'Un ensamble que muestra lo que sucede detrás del escenario en las producciones artísticas. A través de la danza, explora las dinámicas, situaciones y esfuerzos del backstage, dando valor a los trabajos invisibles y al esfuerzo colectivo que hacen posible cada espectáculo.',
   },
   {
     id: 'air',
@@ -43,12 +43,12 @@ export const SCENIC_WORKS: ScenicWork[] = [
       'https://lh3.googleusercontent.com/d/1ftJSwiXxo2bxtYJNFX1uARgNh3rooZpC',
     ],
     year: '2024',
-    description: 'Propuesta escénica interdisciplinar donde la respiración, la suspensión aérea y las atmósferas sonoras convergen en un viaje sensorial sobre el espacio y la levedad.',
+    description: 'Un ensamble interdisciplinar que desafía los límites físicos del cuerpo mediante la danza, la actuación y las técnicas circenses. A través de acrobacias, cargadas, deslizamientos y retos corporales, explora nuevas posibilidades de movimiento y formas de desafiar la gravedad.',
   },
   {
     id: 'residencia-misha',
     credit: 'Misha Gabriel Hamilton.',
-    title: 'Residencia de danza',
+    title: 'RESIDENCIA ARTÍSTICA CON MISHA GABRIEL',
     details: 'Show Michael Jackson. 2024',
     images: [
       'https://lh3.googleusercontent.com/d/1YDMv0WxZ8DIEzO-GlhRV_TS8t9XSB3K2',
@@ -58,12 +58,12 @@ export const SCENIC_WORKS: ScenicWork[] = [
       'https://lh3.googleusercontent.com/d/1IanQAoF2kcRJPgzB9Iem5mc-h-wIQyxS',
     ],
     year: '2024',
-    description: 'Entrenamiento coreográfico intensivo y precisión rítmica de alto rendimiento, abordando la potencia escénica, el groove y la teatralidad del pop contemporáneo.',
+    description: 'Una residencia artística de cuatro días junto al coreógrafo Misha Gabriel, reconocido por su trabajo en el universo coreográfico de Michael Jackson. Un espacio intensivo de formación, creación y exploración a través de coreografías, música y nuevos aprendizajes, que culminó con una gran puesta en escena en teatro.',
   },
   {
     id: 'laboratorio-canessa',
     credit: 'Humberto Canessa.',
-    title: 'Laboratorio de Composición Coreográfica.',
+    title: 'LABORATORIO DE COMPOSICIÓN COREOGRÁFICA',
     details: '2024',
     images: [
       'https://lh3.googleusercontent.com/d/18KJzOuk0rdPPoDT6ZsDNAAy3S6y7ORv2',
@@ -72,12 +72,12 @@ export const SCENIC_WORKS: ScenicWork[] = [
       'https://lh3.googleusercontent.com/d/1e17Ao-Q620ewaftCZPP8ktV6Iu3wGNbX',
     ],
     year: '2024',
-    description: 'Investigación y dramaturgia del movimiento enfocada en la deconstrucción del espacio escénico, la poética de los cuerpos y la narrativa gestual contemporánea.',
+    description: 'Un espacio de exploración y creación coreográfica desde la expresión personal. La pieza propone expresar la libertad a través de la esencia pura del movimiento, sin condicionarse por lo que está bien o mal, sino desde el simple hecho de ser, existir y moverse auténticamente.',
   },
   {
     id: 'las-palabras',
     credit: 'Marcia Cabrera.',
-    title: 'Las Palabras',
+    title: 'LAS PALABRAS',
     details: 'Ensamble de Teatro. 2023',
     images: [
       'https://lh3.googleusercontent.com/d/1v-FGUH_CSMnjXT0a5Qlao6vl3z4xMvtS',
@@ -85,12 +85,12 @@ export const SCENIC_WORKS: ScenicWork[] = [
       'https://lh3.googleusercontent.com/d/1S5o1QbFac6MHgIzE9y-nI-bHYf4DWe3E',
     ],
     year: '2023',
-    description: 'Dramaturgia física y teatral donde el cuerpo materializa los silencios, las tensiones no dichas y la fuerza expresiva del texto en escena.',
+    description: 'Un ensamble de rimas y versos que construye historias sobre el amor, la amistad, las relaciones y la cotidianidad. A través de la interpretación y la palabra, transforma experiencias y emociones comunes en relatos poéticos con los que todos podemos identificarnos.',
   },
   {
     id: 'animosidad',
     credit: 'JoseQfaces.',
-    title: 'Animosidad.',
+    title: 'ANIMOSIDAD',
     details: 'Ensamble de danza Urbana. 2022',
     images: [
       'https://lh3.googleusercontent.com/d/11uZHyr0eOYlZQ_9nG1nMDxvnJBoAeo-q',
@@ -100,7 +100,7 @@ export const SCENIC_WORKS: ScenicWork[] = [
       'https://lh3.googleusercontent.com/d/1wYEb3NL4R-16P4hOUgcNvq_VoruCg9QI',
     ],
     year: '2022',
-    description: 'Exploración de la potencia del movimiento urbano, la sincronía colectiva y estados emocionales de alta tensión y pulsión escénica.',
+    description: 'Un ensamble que aborda situaciones de la vida cotidiana relacionadas con la discriminación y la violencia hacia comunidades negras, personas LGBT+ y mujeres. A través de la danza y la expresión corporal, explora problemáticas como el racismo y el feminicidio, invitando a reflexionar sobre las realidades y prejuicios presentes en la sociedad.',
   },
 ];
 
@@ -304,10 +304,10 @@ export const EnEscenaSection: React.FC<EnEscenaSectionProps> = ({ onOpenBooking 
         <div className="max-w-4xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-[#8ACBE3] text-xs font-bold uppercase tracking-widest mb-4 border border-white/15">
             <Film className="w-3.5 h-3.5" />
-            <span>Trayectoria & Obras</span>
+            <span>Trayectoria & obras</span>
           </div>
           <h1 className="font-sans text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white mb-4">
-            En Escena
+            En escena
           </h1>
           <p className="text-stone-400 text-sm sm:text-base md:text-lg max-w-3xl mx-auto font-light leading-relaxed px-4 text-balance">
             Registro de montajes teatrales, ensambles de danza, residencias y producciones artísticas con la participación de <strong className="text-white font-medium whitespace-nowrap">Laura Valentina Hernández García</strong>.
@@ -332,7 +332,7 @@ export const EnEscenaSection: React.FC<EnEscenaSectionProps> = ({ onOpenBooking 
       <div className="border-t border-white/10 bg-[#080E11] py-16 sm:py-24 px-4 sm:px-6 lg:px-8 text-center relative overflow-hidden">
         <div className="max-w-3xl mx-auto relative z-10">
           <h3 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
-            ¿Proyectos Escénicos o Dirección de Movimiento?
+            ¿Proyectos escénicos o dirección de movimiento?
           </h3>
           <p className="text-stone-400 text-base sm:text-lg mb-8 max-w-2xl mx-auto font-light leading-relaxed">
             Laura Valentina colabora activamente con compañías de danza, producciones audiovisuales, colectivos teatrales y festivales culturales a nivel nacional e internacional.

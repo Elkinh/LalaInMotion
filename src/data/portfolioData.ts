@@ -13,7 +13,7 @@ export const ASSETS = {
 export const B2B_SERVICES: ServiceCardB2B[] = [
   {
     id: 'sst-sketches',
-    title: 'Aprendizaje Didáctico en SST (Sketches y Rumboterapia)',
+    title: 'Aprendizaje didáctico en SST (sketches y rumboterapia)',
     category: 'Seguridad y Salud en el Trabajo',
     imageUrl: 'https://lh3.googleusercontent.com/d/1sGsFOtpHGKkNAhZlgb3onuau3F8BYkC2',
     tagline: 'Teatro aplicado que transforma normas en hábitos vivos y memorables',
@@ -41,7 +41,7 @@ export const B2B_SERVICES: ServiceCardB2B[] = [
   },
   {
     id: 'bienestar-yoga',
-    title: 'Bienestar Corporativo (Yoga)',
+    title: 'Bienestar corporativo (yoga)',
     category: 'Salud Somática & Manejo del Estrés',
     imageUrl: 'https://lh3.googleusercontent.com/d/1611zRSD-TZ56Cj-XlQb14pdfP9H-9EMo',
     tagline: 'Regulación del sistema nervioso y movimiento en silla/tapete para oficinas',
@@ -69,7 +69,7 @@ export const B2B_SERVICES: ServiceCardB2B[] = [
   },
   {
     id: 'creacion-direccion',
-    title: 'Gestión , Creación y Dirección Escénica',
+    title: 'Gestión, creación y dirección escénica',
     category: 'Eventos & Team Building Artístico',
     imageUrl: 'https://lh3.googleusercontent.com/d/1v-FGUH_CSMnjXT0a5Qlao6vl3z4xMvtS',
     tagline: 'Montajes a medida, lanzamientos de marca e integración mediante el cuerpo',
@@ -100,7 +100,7 @@ export const B2B_SERVICES: ServiceCardB2B[] = [
 export const B2C_SERVICES: ServiceCardB2C[] = [
   {
     id: 'yoga-consciente',
-    title: 'Yoga y Movimiento Consciente',
+    title: 'Yoga y movimiento consciente',
     category: 'Práctica Somática & Bienestar',
     tagline: 'Estructura biomecánica, fluidez Vinyasa y presencia meditativa',
     description:
@@ -114,7 +114,6 @@ export const B2C_SERVICES: ServiceCardB2C[] = [
     imageUrl: 'https://lh3.googleusercontent.com/d/1611zRSD-TZ56Cj-XlQb14pdfP9H-9EMo',
     classDetails: {
       level: 'Apto para principiantes e intermedios',
-      location: 'Sede Chapinero / Modalidad Virtual',
       objectives: [
         'Flexibilidad funcional de columna y caderas',
         'Comprensión del movimiento biomecánico',
@@ -124,11 +123,11 @@ export const B2C_SERVICES: ServiceCardB2C[] = [
   },
   {
     id: 'laboratorio-danza',
-    title: 'Laboratorio de Danza (Urbano & Contemporáneo)',
+    title: 'Clases de danza (urbano & contemporáneo)',
     category: 'Entrenamiento & Creación Física',
     tagline: 'Fluidez de piso, velocidad urbana e improvisación escénica',
     description:
-      'Un laboratorio de investigación corporal que fusiona el rigor del floorwork contemporáneo con la energía vibrante y la musicalidad de las danzas urbanas. Entrena tu potencia física y expande tu lenguaje propio.',
+      'Clases de exploración corporal que fusionan el rigor del floorwork contemporáneo con la energía vibrante y la musicalidad de las danzas urbanas. Entrena tu potencia física y expande tu lenguaje propio.',
     highlights: [
       'Técnica de trabajo de suelo (floorwork) suave y eficiente',
       'Musicalidad y rítmicas complejas de danza urbana',
@@ -138,7 +137,6 @@ export const B2C_SERVICES: ServiceCardB2C[] = [
     imageUrl: 'https://lh3.googleusercontent.com/d/1krFPorf34eaynpEF_RNCBYbsflXB4v6V',
     classDetails: {
       level: 'Nivel Mixto (Con o sin experiencia previa)',
-      location: 'Estudio Central de Artes Escénicas',
       objectives: [
         'Dominio de entradas y salidas del piso sin impacto',
         'Conexión con el centro corporal y el tono muscular',
@@ -148,7 +146,7 @@ export const B2C_SERVICES: ServiceCardB2C[] = [
   },
   {
     id: 'coaching-escenico',
-    title: 'Coaching Escénico',
+    title: 'Coaching escénico',
     category: 'Acompañamiento Personalizado 1 a 1',
     tagline: 'Presencia, voz corporal y preparación para auditorios y audiciones',
     description:
@@ -162,7 +160,6 @@ export const B2C_SERVICES: ServiceCardB2C[] = [
     imageUrl: 'https://lh3.googleusercontent.com/d/1bKyShVUPhWy4SWH-lyMKMFGcJWjnrtXp',
     classDetails: {
       level: 'Personalizado según metas individuales',
-      location: 'Sede Privada o Modalidad Online',
       objectives: [
         'Seguridad y presencia ante cualquier audiencia',
         'Sintonía fina entre palabra, gesto y postura',
@@ -174,29 +171,29 @@ export const B2C_SERVICES: ServiceCardB2C[] = [
 
 export const ACADEMIC_CREDENTIALS: AcademicCredential[] = [
   {
-    title: 'Maestra en Artes Escénicas',
+    title: 'Maestra en artes escénicas',
     institution: 'Pontificia Universidad Javeriana',
     description:
       'Formación integral en actuación, danza, creación escénica y pedagogía artística.',
-    skills: ['Dirección Escénica', 'Gestión Cultural', 'Pedagogía', 'Creación y Colaboraciones','Experiencias Artisticas'],
+    skills: ['Dirección escénica', 'Gestión cultural', 'Pedagogía', 'Creación y colaboraciones', 'Experiencias artísticas'],
     year: 'Formación Profesional',
     certificateUrl: 'https://drive.google.com/file/d/1bTi_DlCOu7Ny___Ki5wyFt0s8owdBz4Z/view?usp=sharing',
   },
   {
-    title: 'Certificación Internacional Yoga 200h (RYT 200)',
+    title: 'Certificación internacional yoga 200h (RYT 200)',
     institution: 'Yoga Alliance Accredited School',
     description:
       'Especialización en Hatha Vinyasa Yoga, biomecánica funcional de la columna, filosofía oriental y conducción de prácticas somáticas seguras e incluyentes.',
-    skills: ['Vinyasa Flow', 'Pranayama & Meditación', 'Alineación Biomecánica', 'Anatomía Funcional'],
+    skills: ['Vinyasa flow', 'Pranayama & meditación', 'Alineación biomecánica', 'Anatomía funcional'],
     year: 'Certificada RYT-200',
     certificateUrl: 'https://drive.google.com/file/d/1VsSIQM6_LctXxbmQY8r5WWsi2Hwl9AKl/view?usp=sharing',
   },
   {
-    title: 'Experta En Gestión y Creación De Proyectos Artísticos Empresariales',
+    title: 'Experta en gestión y creación de proyectos artísticos empresariales',
     institution: 'Bienestar y arte',
     description:
       'Diseño y gestión de proyectos artísticos que integran bienestar, cultura y desarrollo humano para organizaciones y comunidades.',
-    skills: ['Arte Lúdico', 'Activaciones De Marca', 'Arte Con SST', 'Bienestar Artístico'],
+    skills: ['Arte lúdico', 'Activaciones de marca', 'Arte con SST', 'Bienestar artístico'],
     year: 'Experiencias De Calidad',
     certificateUrl: 'https://drive.google.com/file/d/1uFSdtdS2uPLfsiNDJRhwX9N1xf1aZWOl/view?usp=sharing',
   },

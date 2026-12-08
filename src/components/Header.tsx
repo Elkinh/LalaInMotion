@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ActiveView } from '../types';
-import { Menu, X, ArrowUpRight, MessageCircle, ArrowLeft, ChevronDown } from 'lucide-react';
+import { Menu, X, ArrowUpRight, MessageCircle, ChevronDown } from 'lucide-react';
 import { trackEvent } from '../lib/analytics';
 import { ASSETS } from '../data/portfolioData';
 
@@ -19,6 +19,7 @@ export const Header: React.FC<HeaderProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [proyectosDropdownOpen, setProyectosDropdownOpen] = useState(false);
   const [artistDropdownOpen, setArtistDropdownOpen] = useState(false);
+  const [rutasDropdownOpen, setRutasDropdownOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,6 +40,7 @@ export const Header: React.FC<HeaderProps> = ({
     setMobileMenuOpen(false);
     setProyectosDropdownOpen(false);
     setArtistDropdownOpen(false);
+    setRutasDropdownOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -51,17 +53,8 @@ export const Header: React.FC<HeaderProps> = ({
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Brand & Return Button */}
+        {/* Brand */}
         <div className="flex items-center gap-4">
-          <button
-            onClick={() => handleNav('selector')}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-stone-200 hover:text-white text-xs font-medium border border-white/15 transition-all"
-            title="Volver a la selección de perfil"
-          >
-            <ArrowLeft className="w-3.5 h-3.5 text-[#8ACBE3]" />
-            <span className="hidden sm:inline">Cambiar Perfil</span>
-          </button>
-
           <button
             onClick={() => handleNav('selector')}
             className="group flex items-center gap-3 text-white font-display text-xl sm:text-2xl font-bold tracking-tight"
@@ -82,6 +75,46 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Navigation Links (Desktop: Book, Proyectos [Dropdown], Perfil Artístico [Dropdown], Sobre Mí) */}
         <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-stone-200">
+          {/* Submenu Dropdown for Rutas */}
+          <div
+            className="relative py-2"
+            onMouseEnter={() => setRutasDropdownOpen(true)}
+            onMouseLeave={() => setRutasDropdownOpen(false)}
+          >
+            <button
+              onClick={() => setRutasDropdownOpen(!rutasDropdownOpen)}
+              className={`flex items-center gap-1.5 hover:text-[#8ACBE3] transition-colors ${
+                activeView === 'empresas' || activeView === 'personas'
+                  ? 'text-[#8ACBE3] font-bold border-b-2 border-[#8ACBE3] pb-0.5'
+                  : ''
+              }`}
+            >
+              <span>Rutas</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${rutasDropdownOpen ? 'rotate-180 text-[#8ACBE3]' : 'text-stone-400'}`} />
+            </button>
+
+            {rutasDropdownOpen && (
+              <div className="absolute top-full left-0 w-48 bg-[#0F2A33] border border-[#163E48] rounded-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                <button
+                  onClick={() => handleNav('empresas')}
+                  className={`w-full text-left px-4 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors hover:bg-white/10 ${
+                    activeView === 'empresas' ? 'text-[#8ACBE3] bg-white/5 font-bold' : 'text-stone-200 hover:text-white'
+                  }`}
+                >
+                  Empresas
+                </button>
+                <button
+                  onClick={() => handleNav('personas')}
+                  className={`w-full text-left px-4 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors hover:bg-white/10 ${
+                    activeView === 'personas' ? 'text-[#8ACBE3] bg-white/5 font-bold' : 'text-stone-200 hover:text-white'
+                  }`}
+                >
+                  Personas
+                </button>
+              </div>
+            )}
+          </div>
+
           <button
             onClick={() => handleNav('book')}
             className={`hover:text-[#8ACBE3] transition-colors ${
@@ -162,7 +195,7 @@ export const Header: React.FC<HeaderProps> = ({
                     activeView === 'artistico' ? 'text-[#8ACBE3] bg-white/5 font-bold' : 'text-stone-200 hover:text-white'
                   }`}
                 >
-                  <span>Artist Statement</span>
+                  <span>Artist statement</span>
                   {activeView === 'artistico' && <span className="w-1.5 h-1.5 rounded-full bg-[#8ACBE3]" />}
                 </button>
 
@@ -172,7 +205,7 @@ export const Header: React.FC<HeaderProps> = ({
                     activeView === 'filosofia' ? 'text-[#8ACBE3] bg-white/5 font-bold' : 'text-stone-200 hover:text-white'
                   }`}
                 >
-                  <span>Filosofía Del Movimiento</span>
+                  <span>Filosofía del movimiento</span>
                   {activeView === 'filosofia' && <span className="w-1.5 h-1.5 rounded-full bg-[#76CBB0]" />}
                 </button>
               </div>
@@ -231,6 +264,31 @@ export const Header: React.FC<HeaderProps> = ({
       {mobileMenuOpen && (
         <div className="md:hidden bg-[#0F2A33] border-b border-[#163E48] px-6 py-6 space-y-4 animate-in slide-in-from-top duration-200">
           <div className="flex flex-col gap-3 text-stone-200 font-medium">
+            <div className="border-b border-white/10 pb-3 pt-1 space-y-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#8ACBE3] flex items-center gap-1.5">
+                <span>Rutas</span>
+                <ChevronDown className="w-3.5 h-3.5 text-[#8ACBE3]" />
+              </div>
+              <div className="pl-3 flex flex-col gap-2 pt-1">
+                <button
+                  onClick={() => handleNav('empresas')}
+                  className={`text-left py-1 text-sm hover:text-[#8ACBE3] ${
+                    activeView === 'empresas' ? 'text-[#8ACBE3] font-bold' : 'text-stone-300'
+                  }`}
+                >
+                  Empresas
+                </button>
+                <button
+                  onClick={() => handleNav('personas')}
+                  className={`text-left py-1 text-sm hover:text-[#8ACBE3] ${
+                    activeView === 'personas' ? 'text-[#8ACBE3] font-bold' : 'text-stone-300'
+                  }`}
+                >
+                  Personas
+                </button>
+              </div>
+            </div>
+
             <button
               onClick={() => handleNav('book')}
               className={`text-left py-2 hover:text-[#8ACBE3] border-b border-white/10 ${
@@ -282,7 +340,7 @@ export const Header: React.FC<HeaderProps> = ({
                   }`}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#8ACBE3]/60" />
-                  <span>Artist Statement</span>
+                  <span>Artist statement</span>
                 </button>
                 <button
                   onClick={() => handleNav('filosofia')}
@@ -291,7 +349,7 @@ export const Header: React.FC<HeaderProps> = ({
                   }`}
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#76CBB0]/60" />
-                  <span>Filosofía Del Movimiento</span>
+                  <span>Filosofía del movimiento</span>
                 </button>
               </div>
             </div>
@@ -303,12 +361,6 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               Sobre Mí
-            </button>
-            <button
-              onClick={() => handleNav('selector')}
-              className="text-left py-2 text-[#8ACBE3] font-bold pt-2 border-t border-white/10"
-            >
-              ← Cambiar de Perfil
             </button>
           </div>
 

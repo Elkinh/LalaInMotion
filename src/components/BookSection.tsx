@@ -11,7 +11,7 @@ export interface BookPhoto {
 export const BOOK_PHOTOS: BookPhoto[] = [
   {
     id: 'book-artistico-13',
-    url: 'https://lh3.googleusercontent.com/d/1Q3o0NgON1NeDpBmhowYJprsg8kJzGifc',
+    url: 'https://lh3.googleusercontent.com/d/1Q3o0NgON1NeDpBmhowYJprsg8kJzGifc?v=2',
     category: 'artistico',
   },
   {
@@ -76,7 +76,7 @@ export const BOOK_PHOTOS: BookPhoto[] = [
   },
   {
     id: 'book-artistico-4',
-    url: 'https://lh3.googleusercontent.com/d/1sFWRCZvTR82U7NL__4j7_XcNZZSnLMk4',
+    url: 'https://lh3.googleusercontent.com/d/1sFWRCZvTR82U7NL__4j7_XcNZZSnLMk4?v=2',
     category: 'artistico',
   },
   {
@@ -161,12 +161,10 @@ interface BookSectionProps {
 }
 
 export const BookSection: React.FC<BookSectionProps> = ({ onOpenBooking }) => {
-  const [selectedCategory, setSelectedCategory] = useState<'todos' | 'artistico' | 'bienestar'>('todos');
+  const [selectedCategory, setSelectedCategory] = useState<'artistico' | 'bienestar'>('artistico');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const filteredPhotos = selectedCategory === 'todos'
-    ? BOOK_PHOTOS
-    : BOOK_PHOTOS.filter((p) => p.category === selectedCategory);
+  const filteredPhotos = BOOK_PHOTOS.filter((p) => p.category === selectedCategory);
 
   // Keyboard navigation for lightbox
   useEffect(() => {
@@ -219,24 +217,6 @@ export const BookSection: React.FC<BookSectionProps> = ({ onOpenBooking }) => {
 
           {/* Filter Categories: Solo Artístico y Bienestar Corporativo */}
           <div className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 p-1.5 bg-stone-100/90 rounded-full border border-stone-200/60 shadow-inner">
-            <button
-              onClick={() => {
-                setSelectedCategory('todos');
-                trackEvent({
-                  eventType: 'filter_change',
-                  elementId: 'book_filter_todos',
-                  elementText: 'Todas',
-                  category: 'book_page',
-                });
-              }}
-              className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
-                selectedCategory === 'todos'
-                  ? 'bg-[#17282F] text-white shadow-sm'
-                  : 'text-stone-600 hover:text-[#17282F] hover:bg-stone-200/60'
-              }`}
-            >
-              Todas ({BOOK_PHOTOS.length})
-            </button>
             <button
               onClick={() => {
                 setSelectedCategory('artistico');
@@ -301,7 +281,7 @@ export const BookSection: React.FC<BookSectionProps> = ({ onOpenBooking }) => {
           <div className="relative z-10">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-[#8ACBE3] text-xs font-bold uppercase tracking-widest mb-4 border border-white/15">
               <Camera className="w-3.5 h-3.5" />
-              <span>Colaboraciones & Proyectos</span>
+              <span>Colaboraciones & proyectos</span>
             </div>
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-4 leading-tight">
               ¿Deseas contar con Lala para castings, sesiones escénicas o talleres?

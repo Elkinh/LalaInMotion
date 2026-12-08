@@ -29,7 +29,6 @@ export interface ServiceCardB2C {
   imageUrl: string;
   classDetails: {
     level: string;
-    location: string;
     objectives: string[];
   };
 }

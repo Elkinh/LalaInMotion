@@ -68,12 +68,12 @@ export const ReelSection: React.FC<ReelSectionProps> = ({ onOpenBooking }) => {
         {/* Header Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/50 text-[#8ACBE3] text-xs font-bold uppercase tracking-widest mb-3 sm:mb-5 border border-white/20 backdrop-blur-md shadow-xl">
           <Film className="w-3.5 h-3.5 text-[#76CBB0]" />
-          <span>Showreel & Proyectos Escénicos</span>
+          <span>Showreel & proyectos escénicos</span>
         </div>
 
         {/* Page Title */}
         <h1 className="font-sans text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-3 text-center drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
-          Reel Artístico
+          Reel artístico
         </h1>
 
         {/* Description highlighting Versatilidad, Dinamismo y Autenticidad */}
@@ -117,7 +117,7 @@ export const ReelSection: React.FC<ReelSectionProps> = ({ onOpenBooking }) => {
           <div className="bg-[#09151C]/90 border-t border-white/10 p-3.5 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="text-center sm:text-left">
               <h3 className="text-sm sm:text-base font-bold text-white tracking-wide">
-                Reel Artístico Laura Valentina Hernández García
+                Reel artístico Laura Valentina Hernández García
               </h3>
               <p className="text-[11px] sm:text-xs text-stone-300 font-light mt-0.5">
                 Danza Urbana, Teatro Físico, Danza Contemporánea & Improvisación

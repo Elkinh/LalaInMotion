@@ -84,7 +84,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           {/* B2B Services Navigation */}
           <div>
             <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#8ACBE3] mb-4">
-              Soluciones para Empresas
+              Soluciones para empresas
             </h4>
             <ul className="space-y-2.5 text-xs text-stone-300">
               <li>
@@ -108,14 +108,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                     trackEvent({
                       eventType: 'button_click',
                       elementId: 'footer_copasst_btn',
-                      elementText: 'Solicitar Asesoría COPASST',
+                      elementText: 'Agendar asesoría',
                       category: 'footer_cta',
                     });
-                    onOpenBooking('Cotización Asesoría Empresas', 'empresas');
+                    onOpenBooking('Agendar asesoría para la ruta de empresas', 'empresas');
                   }}
                   className="text-[#76CBB0] font-semibold hover:underline flex items-center gap-1 mt-1"
                 >
-                  <span>Solicitar Asesoría COPASST</span>
+                  <span>Agendar asesoría</span>
                   <ArrowUpRight className="w-3 h-3" />
                 </button>
               </li>
@@ -125,7 +125,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           {/* B2C Classes Navigation */}
           <div>
             <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#8ACBE3] mb-4">
-              Clases para Personas
+              Clases para personas
             </h4>
             <ul className="space-y-2.5 text-xs text-stone-300">
               <li>
@@ -149,14 +149,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                     trackEvent({
                       eventType: 'button_click',
                       elementId: 'footer_classes_btn',
-                      elementText: 'Ver Horarios Disponibles',
+                      elementText: 'Agendar sesión',
                       category: 'footer_cta',
                     });
-                    onOpenBooking('Reserva de Clase Personas', 'personas');
+                    onOpenBooking('Agendar sesión para la ruta de personas', 'personas');
                   }}
                   className="text-[#76CBB0] font-semibold hover:underline flex items-center gap-1 mt-1"
                 >
-                  <span>Ver Horarios Disponibles</span>
+                  <span>Agendar sesión</span>
                   <ArrowUpRight className="w-3 h-3" />
                 </button>
               </li>
@@ -166,7 +166,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           {/* Direct WhatsApp & Contact */}
           <div>
             <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#8ACBE3] mb-4">
-              Contacto Directo
+              Contacto directo
             </h4>
             <div className="space-y-3 text-xs text-stone-300">
               <a
@@ -187,19 +187,19 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                 <span>WhatsApp: +57 300 755 8222</span>
               </a>
               <a
-                href="mailto:lauravalehg@gmail.com"
+                href="mailto:lalainmotion@gmail.com"
                 onClick={() => {
                   trackEvent({
                     eventType: 'contact_click',
                     elementId: 'footer_email_link',
-                    elementText: 'lauravalehg@gmail.com',
+                    elementText: 'lalainmotion@gmail.com',
                     category: 'direct_contact',
                   });
                 }}
                 className="flex items-center gap-2 hover:text-[#8ACBE3] transition-colors"
               >
                 <Mail className="w-4 h-4 text-[#76CBB0]" />
-                <span>lauravalehg@gmail.com</span>
+                <span>lalainmotion@gmail.com</span>
               </a>
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-[#76CBB0]" />
@@ -211,14 +211,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
         </div>
 
         {/* Bottom Bar & Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-400 gap-4">
-          <div>
+        <div className="pt-8 flex items-center justify-center text-xs text-stone-400">
+          <div className="text-center">
             © {new Date().getFullYear()} <span className="font-bold text-white">LalaInMotion</span>. Todos los derechos reservados.
-          </div>
-          <div className="flex items-center gap-6">
-            <span>Pontificia Universidad Javeriana</span>
-            <span>Certificación RYT-200</span>
-            <span>Teatro SST</span>
           </div>
         </div>
       </div>

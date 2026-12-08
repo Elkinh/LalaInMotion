@@ -68,7 +68,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({ modalState, onClos
               Redirección a WhatsApp
             </span>
             <h3 className="font-display text-xl font-extrabold text-[#2A2421]">
-              Agendar Asesoría o Clase
+              Agendar asesoría o clase
             </h3>
           </div>
         </div>

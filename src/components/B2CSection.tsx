@@ -29,7 +29,7 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
         <div className="mb-6">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2E7D68]/15 text-[#1F5A4B] font-bold text-xs uppercase tracking-widest border border-[#2E7D68]/30 shadow-sm">
             <User className="w-4 h-4" />
-            <span>Ruta Individual</span>
+            <span>Ruta individual</span>
           </div>
         </div>
 
@@ -41,7 +41,7 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
         {/* Section Header */}
         <div className="w-full mb-16">
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#17282F] mb-6 leading-tight">
-            Encuentra tu Centro: Clases y Laboratorios
+            Encuentra tu centro: clases y laboratorios
           </h2>
 
           <p className="text-stone-700 text-lg sm:text-xl leading-relaxed font-normal">
@@ -177,29 +177,21 @@ export const B2CSection: React.FC<B2CSectionProps> = ({ onOpenBooking }) => {
 
               <div className="pt-6">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-[#1F5A4B] mb-3">
-                  Detalles de la Práctica:
+                  Detalles de la práctica:
                 </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                <div className="grid grid-cols-1 gap-3 sm:gap-4">
                   <div className="p-4 rounded-xl bg-[#EEF6F4] border border-[#2E7D68]/20">
                     <span className="text-[10px] uppercase font-bold text-[#1F5A4B] block mb-1">
                       Nivel Requerido
                     </span>
                     <span className="text-xs font-bold text-[#17282F]">{selectedCard.classDetails.level}</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-[#EEF6F4] border border-[#2E7D68]/20">
-                    <span className="text-[10px] uppercase font-bold text-[#1F5A4B] block mb-1">
-                      Ubicación & Modalidad
-                    </span>
-                    <span className="text-xs font-bold text-[#17282F]">
-                      {selectedCard.classDetails.location}
-                    </span>
-                  </div>
                 </div>
               </div>
 
               <div className="pt-6">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-[#2E7D68] mb-3">
-                  Objetivos de Aprendizaje:
+                  Objetivos de aprendizaje:
                 </h4>
                 <ul className="space-y-2.5">
                   {selectedCard.classDetails.objectives.map((obj, i) => (

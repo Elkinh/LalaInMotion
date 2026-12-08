@@ -20,19 +20,19 @@ const galleryPhotos: GalleryItem[] = [
   {
     id: 'photo-1',
     image: galleryImage1,
-    title: 'Movimiento & Presencia',
+    title: 'Movimiento & presencia',
     tag: 'Laboratorio Escénico',
   },
   {
     id: 'photo-2',
     image: galleryImage2,
-    title: 'Cultura House & Ritual',
+    title: 'Cultura House & ritual',
     tag: 'House Is A Feeling',
   },
   {
     id: 'photo-3',
     image: galleryImage3,
-    title: 'Conexión & Yo Superior',
+    title: 'Conexión & yo superior',
     tag: 'Artist Statement',
   },
 ];
@@ -62,11 +62,11 @@ export const FilosofiaMovimiento: React.FC = () => {
       <div className="relative z-10 max-w-5xl mx-auto text-center mb-8 sm:mb-10 space-y-4">
         <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-[#8ACBE3] bg-white/5 px-4 py-2 rounded-full border border-white/10 backdrop-blur-md">
           <Sparkles className="w-3.5 h-3.5 text-[#76CBB0]" />
-          <span>Esencia & Manifiesto Escénico</span>
+          <span>Esencia & manifiesto escénico</span>
         </div>
 
         <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
-          Filosofía Del Movimiento
+          Filosofía del movimiento
         </h1>
 
         <p className="text-stone-300 text-sm sm:text-base max-w-2xl mx-auto font-light leading-relaxed">
